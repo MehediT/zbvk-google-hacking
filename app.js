@@ -101,7 +101,6 @@
      ------------------------------------------------------------------------ */
   const section4 = document.getElementById('section-4');
   const section6 = document.getElementById('section-6');
-  const modeText = document.getElementById('mode-text');
   const progressBar = document.getElementById('reading-progress');
   const navLinks = Array.from(document.querySelectorAll('.main-nav a'));
   const trackedSections = Array.from(document.querySelectorAll('main > section[id]'));
@@ -138,14 +137,10 @@
         if (nextAct === 'hacker') {
           document.body.classList.add('hacker-mode');
           document.body.classList.remove('google-mode');
-          if (modeText) modeText.textContent = 'INTRUSION MODE: ACTIVE';
           startBinaryCanvas();
         } else {
           document.body.classList.remove('hacker-mode');
           document.body.classList.add('google-mode');
-          if (modeText) {
-            modeText.textContent = nextAct === 'google-end' ? 'SAFE SEARCH: RESTORED' : 'SAFE SEARCH';
-          }
           stopBinaryCanvas();
         }
       }
