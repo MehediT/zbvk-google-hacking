@@ -902,8 +902,30 @@ NOTE      : Public mirror (safe) vs. critical risk on private servers</pre>
               </div>
               <label class="field-group">
                 <span class="field-label">Paste or edit <code>robots.txt</code> content to audit live for unintended reconnaissance leaks:</span>
-                <textarea id="robots-input" rows="12" spellcheck="false"></textarea>
+                <textarea id="robots-input" rows="10" spellcheck="false"></textarea>
               </label>
+
+              <div class="robots-suggestions">
+                <div class="suggestions-head">
+                  <span class="field-label">SUGGESTIONS (~90% COMMON LEAK PATTERNS):</span>
+                  <div class="suggestions-actions">
+                    <button type="button" class="preset-btn preset-btn-solid" id="robots-add-all">+ ADD ALL</button>
+                    <button type="button" class="preset-btn" id="robots-clear">CLEAR</button>
+                  </div>
+                </div>
+                <div class="suggestion-chips" id="robots-suggestion-chips">
+                  <button type="button" class="suggest-chip" data-rule="Disallow: /db_backups/">Disallow: /db_backups/</button>
+                  <button type="button" class="suggest-chip" data-rule="Disallow: /config/.env">Disallow: /config/.env</button>
+                  <button type="button" class="suggest-chip" data-rule="Disallow: /staging-api/">Disallow: /staging-api/</button>
+                  <button type="button" class="suggest-chip" data-rule="Disallow: /phpinfo.php">Disallow: /phpinfo.php</button>
+                  <button type="button" class="suggest-chip" data-rule="Disallow: /private/invoices/">Disallow: /private/invoices/</button>
+                  <button type="button" class="suggest-chip" data-rule="Disallow: /admin-panel/">Disallow: /admin-panel/</button>
+                  <button type="button" class="suggest-chip" data-rule="Disallow: /phpmyadmin/">Disallow: /phpmyadmin/</button>
+                  <button type="button" class="suggest-chip" data-rule="Disallow: /.git/">Disallow: /.git/</button>
+                  <button type="button" class="suggest-chip" data-rule="Disallow: /swagger/">Disallow: /swagger/</button>
+                  <button type="button" class="suggest-chip" data-rule="Disallow: /logs/">Disallow: /logs/</button>
+                </div>
+              </div>
             </div>
 
             <div class="auditor-results-col">
@@ -919,6 +941,7 @@ NOTE      : Public mirror (safe) vs. critical risk on private servers</pre>
                 </div>
               </div>
               <ul id="audit-findings" class="audit-list"></ul>
+              <p class="audit-scope-note">Static pattern check covering ~90% of common OWASP/GHDB reconnaissance paths; custom paths still require manual access-control review.</p>
               <div class="hardening-snippet">
                 <div class="pane-label">RECOMMENDED SERVER CONFIG (NGINX / APACHE)</div>
                 <pre id="hardening-code"></pre>

@@ -487,15 +487,31 @@ Sitemap: https://example.com/sitemap.xml`
   };
 
   const sensitiveRules = [
-    { regex: /admin|cpanel|wp-admin|dashboard|portal/i, label: 'Administrative interface path disclosed', penalty: 18 },
-    { regex: /backup|dump|\.sql|\.bak|\.zip/i, label: 'Backup or database dump directory advertised', penalty: 25 },
-    { regex: /\.env|\.git|config|secret|cred/i, label: 'Configuration or secrets path leaked in robots.txt', penalty: 28 },
-    { regex: /staging|dev|test|debug|phpinfo/i, label: 'Non-production / debug endpoint revealed', penalty: 16 },
-    { regex: /private|internal|invoice|confidential|logs?/i, label: 'Sensitive internal resource or log directory listed', penalty: 18 }
+    { regex: /admin|cpanel|wp-admin|phpmyadmin|dashboard|portal|login|auth/i, label: 'Administrative or authentication interface path disclosed', penalty: 18 },
+    { regex: /backup|dump|database|\.sql|\.bak|\.zip|\.tar|old/i, label: 'Backup, archive, or database dump directory advertised', penalty: 25 },
+    { regex: /\.env|\.git|\.svn|\.htpasswd|config|secret|cred|key|token/i, label: 'Configuration, repository metadata, or secrets path leaked', penalty: 28 },
+    { regex: /staging|dev|test|debug|phpinfo|swagger|graphql|api|cgi-bin/i, label: 'Non-production, API schema, or debug endpoint revealed', penalty: 16 },
+    { regex: /private|internal|invoice|confidential|uploads?|exports?|tmp|logs?/i, label: 'Sensitive internal resource, upload, or log directory listed', penalty: 18 }
   ];
+
+  const suggestChips = Array.from(document.querySelectorAll('.suggest-chip[data-rule]'));
+  const addAllBtn = document.getElementById('robots-add-all');
+  const clearRobotsBtn = document.getElementById('robots-clear');
+
+  function syncSuggestionChips() {
+    if (!robotsInput) return;
+    const currentLines = new Set(
+      robotsInput.value.split(/\r?\n/).map((l) => l.trim().toLowerCase())
+    );
+    suggestChips.forEach((chip) => {
+      const rule = chip.dataset.rule.trim().toLowerCase();
+      chip.classList.toggle('active', currentLines.has(rule));
+    });
+  }
 
   function analyzeRobotsTxt() {
     if (!robotsInput || !findingsEl) return;
+    syncSuggestionChips();
     const lines = robotsInput.value.split(/\r?\n/);
     let score = 100;
     const findings = [];
@@ -583,6 +599,53 @@ location ~* \\.(pdf|xlsx|csv)$ {
       analyzeRobotsTxt();
     });
   });
+
+  suggestChips.forEach((chip) => {
+    chip.addEventListener('click', () => {
+      if (!robotsInput) return;
+      const rule = chip.dataset.rule.trim();
+      const lines = robotsInput.value.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+      const existingIdx = lines.findIndex((l) => l.toLowerCase() === rule.toLowerCase());
+      if (existingIdx !== -1) {
+        lines.splice(existingIdx, 1);
+      } else {
+        if (!lines.some((l) => /^user-agent:/i.test(l))) {
+          lines.unshift('User-agent: *');
+        }
+        lines.push(rule);
+      }
+      robotsInput.value = lines.join('\n');
+      analyzeRobotsTxt();
+    });
+  });
+
+  if (addAllBtn) {
+    addAllBtn.addEventListener('click', () => {
+      if (!robotsInput) return;
+      const lines = robotsInput.value.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+      if (!lines.some((l) => /^user-agent:/i.test(l))) {
+        lines.unshift('User-agent: *');
+      }
+      const lower = new Set(lines.map((l) => l.toLowerCase()));
+      suggestChips.forEach((chip) => {
+        const rule = chip.dataset.rule.trim();
+        if (!lower.has(rule.toLowerCase())) {
+          lines.push(rule);
+          lower.add(rule.toLowerCase());
+        }
+      });
+      robotsInput.value = lines.join('\n');
+      analyzeRobotsTxt();
+    });
+  }
+
+  if (clearRobotsBtn) {
+    clearRobotsBtn.addEventListener('click', () => {
+      if (!robotsInput) return;
+      robotsInput.value = 'User-agent: *\n';
+      analyzeRobotsTxt();
+    });
+  }
 
   if (robotsInput) {
     robotsInput.addEventListener('input', analyzeRobotsTxt);

@@ -1935,6 +1935,72 @@ body.hacker-mode .nav-toggle span {
   color: var(--crt-red);
 }
 
+.audit-scope-note {
+  margin: 0;
+  font-size: 0.74rem;
+  color: var(--crt-muted);
+}
+
+.robots-suggestions {
+  margin-top: 0.85rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--crt-border);
+}
+
+.suggestions-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.65rem;
+}
+
+.suggestions-actions {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.preset-btn-solid {
+  background: var(--crt-green);
+  color: #020603;
+  border-color: var(--crt-green);
+  font-weight: 700;
+}
+
+.preset-btn-solid:hover {
+  background: #6bff7f;
+  color: #020603;
+}
+
+.suggestion-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.suggest-chip {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  background: #010502;
+  color: var(--crt-muted);
+  border: 1px solid var(--crt-border);
+  padding: 0.3rem 0.55rem;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.suggest-chip:hover {
+  color: var(--crt-green);
+  border-color: var(--crt-green);
+}
+
+.suggest-chip.active {
+  background: rgba(34, 255, 68, 0.16);
+  color: var(--crt-green);
+  border-color: var(--crt-green);
+}
+
 .hardening-snippet pre {
   margin: 0;
   background: #010502;
