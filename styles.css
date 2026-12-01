@@ -2001,6 +2001,11 @@ body.hacker-mode .nav-toggle span {
   border-color: var(--crt-green);
 }
 
+.hardening-row {
+  padding: 1.45rem 1.85rem;
+  border-top: 1px solid var(--crt-border);
+}
+
 .hardening-snippet pre {
   margin: 0;
   background: #010502;
