@@ -2094,8 +2094,13 @@ body.hacker-mode .nav-toggle span {
    RESPONSIVE DESIGN
    ========================================================================== */
 
+@media (max-width: 1120px) {
+  .meta-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
 @media (max-width: 980px) {
-  .meta-grid,
   .timeline-grid {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -2124,7 +2129,6 @@ body.hacker-mode .nav-toggle span {
     grid-template-columns: repeat(2, 1fr);
   }
 
-  .demo-left,
   .builder-controls,
   .auditor-input-col {
     border-right: none;
@@ -2133,6 +2137,10 @@ body.hacker-mode .nav-toggle span {
 }
 
 @media (max-width: 780px) {
+  .container {
+    width: calc(100% - 1.25rem);
+  }
+
   .main-nav {
     display: none;
     position: absolute;
@@ -2148,8 +2156,8 @@ body.hacker-mode .nav-toggle span {
   }
 
   body.hacker-mode .main-nav {
-    background: #020a05;
-    border-bottom-color: var(--crt-border);
+    background: #020603;
+    border-bottom-color: var(--crt-border-strong);
   }
 
   .main-nav.open {
@@ -2160,23 +2168,36 @@ body.hacker-mode .nav-toggle span {
     display: flex;
   }
 
-  .crt-hud {
-    grid-template-columns: 1fr;
-  }
-
-  .hud-tl,
-  .hud-bl {
-    border-right: none;
-  }
-
-  .hud-bl {
-    border-bottom: 1.5px solid var(--crt-green);
-  }
-
   .form-grid,
   .meta-grid,
   .timeline-grid {
     grid-template-columns: 1fr;
+  }
+
+  .meta-sub {
+    white-space: normal;
+  }
+
+  .g-card,
+  .terminal-card,
+  .practical-body,
+  .builder-controls,
+  .builder-output,
+  .auditor-input-col,
+  .auditor-results-col,
+  .eval-chart-panel,
+  .eval-defense-panel,
+  .hardening-row {
+    padding: 1.15rem;
+  }
+
+  .practical-summary {
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+
+  .builder-actions .term-btn {
+    flex: 1 1 auto;
   }
 
   .google-search-box {
