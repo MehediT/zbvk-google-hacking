@@ -235,7 +235,7 @@ main, header, footer {
    ========================================================================== */
 
 .container {
-  width: min(1160px, calc(100% - 2.5rem));
+  width: min(1420px, calc(100% - 2rem));
   margin-inline: auto;
 }
 
@@ -443,7 +443,7 @@ body.hacker-mode .nav-toggle span {
    ========================================================================== */
 
 .section {
-  padding: 5.5rem 0;
+  padding: 2.9rem 0;
 }
 
 .light-section {
@@ -456,8 +456,8 @@ body.hacker-mode .nav-toggle span {
 }
 
 .section-header {
-  max-width: 780px;
-  margin-bottom: 2.75rem;
+  max-width: 920px;
+  margin-bottom: 1.65rem;
 }
 
 .section-tag {
@@ -468,20 +468,20 @@ body.hacker-mode .nav-toggle span {
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--g-blue);
-  margin-bottom: 0.6rem;
+  margin-bottom: 0.45rem;
 }
 
 .section-header h2 {
-  margin: 0 0 0.85rem;
+  margin: 0 0 0.6rem;
   font-family: var(--font-display);
-  font-size: clamp(1.85rem, 3.2vw, 2.5rem);
+  font-size: clamp(1.75rem, 3vw, 2.3rem);
   line-height: 1.2;
   letter-spacing: -0.025em;
 }
 
 .section-lead {
   margin: 0;
-  font-size: 1.06rem;
+  font-size: 1.02rem;
   color: var(--text-muted);
 }
 
@@ -490,12 +490,12 @@ body.hacker-mode .nav-toggle span {
    ========================================================================== */
 
 .hero-section {
-  padding: 4.5rem 0 4.5rem;
+  padding: 2.8rem 0 2.6rem;
 }
 
 .hero-container {
   text-align: center;
-  max-width: 960px;
+  max-width: 1120px;
 }
 
 .course-pill {
@@ -726,10 +726,14 @@ body.hacker-mode .nav-toggle span {
   background: var(--bg-card);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
-  padding: 1.65rem;
+  padding: 1.75rem 2rem;
   box-shadow: var(--shadow-card);
   position: relative;
   overflow: hidden;
+}
+
+.conclusion-box {
+  max-width: 100%;
 }
 
 .card-accent-bar {
@@ -962,7 +966,7 @@ body.hacker-mode .nav-toggle span {
 
 .data-table th,
 .data-table td {
-  padding: 0.9rem 1.1rem;
+  padding: 0.95rem 1.25rem;
   border-bottom: 1px solid var(--border-subtle);
   vertical-align: top;
 }
@@ -1013,7 +1017,7 @@ body.hacker-mode .nav-toggle span {
   background: #010602;
   border: 1.5px solid var(--crt-green);
   box-shadow: 0 0 28px rgba(57, 255, 20, 0.16), inset 0 0 24px rgba(57, 255, 20, 0.05);
-  margin-bottom: 3rem;
+  margin-bottom: 2rem;
   font-family: var(--font-mono);
   position: relative;
 }
@@ -1083,7 +1087,7 @@ body.hacker-mode .nav-toggle span {
 
 /* Sub-blocks inside Sections 4 & 5 */
 .sub-block {
-  margin-bottom: 3.75rem;
+  margin-bottom: 2.35rem;
 }
 
 .sub-block:last-child {
@@ -1096,8 +1100,8 @@ body.hacker-mode .nav-toggle span {
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  margin-bottom: 1.25rem;
-  padding-bottom: 0.7rem;
+  margin-bottom: 1.15rem;
+  padding-bottom: 0.65rem;
   border-bottom: 1px solid var(--crt-border);
 }
 
@@ -1219,7 +1223,7 @@ body.hacker-mode .nav-toggle span {
   background: var(--crt-panel);
   border: 1px solid var(--crt-border-strong);
   border-radius: 0;
-  padding: 1.45rem;
+  padding: 1.65rem 1.85rem;
   box-shadow: 0 0 18px rgba(34, 255, 68, 0.1);
   transition: box-shadow 0.18s ease, background-color 0.18s ease;
 }
@@ -1352,7 +1356,7 @@ body.hacker-mode .nav-toggle span {
 }
 
 .demo-pane {
-  padding: 1.35rem;
+  padding: 1.65rem 1.85rem;
 }
 
 .demo-left {
@@ -1501,7 +1505,7 @@ body.hacker-mode .nav-toggle span {
 
 .eval-chart-panel,
 .eval-defense-panel {
-  padding: 1.5rem;
+  padding: 1.65rem 1.85rem;
 }
 
 .eval-chart-panel h4,
@@ -1637,16 +1641,16 @@ body.hacker-mode .nav-toggle span {
 
 .builder-controls,
 .auditor-input-col {
-  padding: 1.4rem;
+  padding: 1.65rem 1.85rem;
   border-right: 1px solid var(--crt-border);
 }
 
 .builder-output,
 .auditor-results-col {
-  padding: 1.4rem;
+  padding: 1.65rem 1.85rem;
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  gap: 1.1rem;
 }
 
 .preset-row {

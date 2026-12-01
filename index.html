@@ -50,13 +50,8 @@
     <!-- ================================================================ -->
     <section id="section-1" class="section hero-section" data-theme="google">
       <div class="container hero-container">
-        <div class="course-pill">
-          <span class="pill-dot g-bg-blue"></span>
-          <span>VSB-TUO Ostrava &middot; FEI &middot; ZBVK (440-2320/02) &middot; Topic 1</span>
-        </div>
-
         <h1 class="hero-wordmark" aria-label="Advanced Google Hacking">
-          <span class="hero-kicker">Advanced</span>
+          <span class="hero-kicker">Topic 1 &middot; ZBVK Semestral Project</span>
           <span class="wordmark-row">
             <span class="g-blue">G</span><span class="g-red">o</span><span class="g-yellow">o</span><span class="g-blue">g</span><span class="g-green">l</span><span class="g-red">e</span>
             <span class="wordmark-accent">Hacking</span>
@@ -64,7 +59,7 @@
         </h1>
 
         <p class="hero-subtitle">
-          Passive reconnaissance, advanced search operators, real-world exposure vectors, empirical evaluation, and defensive hardening against unintended search-engine indexing.
+          Methods, search operators, common attack vectors, practical examples, result evaluation, and countermeasures.
         </p>
 
         <!-- Interactive Google-style Search Bar Preview -->
@@ -81,7 +76,7 @@
 
         <div class="hero-actions">
           <a href="#section-2" class="btn btn-primary">Read Documentation</a>
-          <a href="#section-4" class="btn btn-secondary">Enter Technical &amp; Lab Mode</a>
+          <a href="#section-4" class="btn btn-secondary">Go to Technical Part</a>
         </div>
 
         <!-- Academic Metadata Bar -->
@@ -102,9 +97,9 @@
             <span class="meta-sub">Department of Telecommunications, FEI</span>
           </div>
           <div class="meta-card">
-            <span class="meta-label">Academic Year</span>
-            <strong class="meta-value">Winter 2026 / 2027</strong>
-            <span class="meta-sub">Submitted December 2026</span>
+            <span class="meta-label">Institution</span>
+            <strong class="meta-value">VSB-TUO Ostrava</strong>
+            <span class="meta-sub">Winter 2026 / 2027</span>
           </div>
         </div>
       </div>
@@ -119,63 +114,60 @@
           <span class="section-tag">Section 02 &middot; Introduction</span>
           <h2>What Is Google Hacking?</h2>
           <p class="section-lead">
-            <strong>Google Hacking</strong> (also known as <strong>Google Dorking</strong>) is a passive Open-Source Intelligence (OSINT) and security reconnaissance technique that leverages advanced search-engine operators to uncover unintentionally exposed files, misconfigured servers, administrative portals, and sensitive information already indexed by public search engines.
+            <strong>Google Hacking</strong> (or <strong>Google Dorking</strong>) is a passive reconnaissance technique that uses advanced search operators to find exposed files, misconfigured servers, login panels, and sensitive documents already indexed by Google.
           </p>
         </div>
 
         <div class="two-col-grid">
           <article class="g-card">
             <div class="card-accent-bar g-bg-blue"></div>
-            <h3>Passive Reconnaissance Without Direct Probing</h3>
+            <h3>Passive Reconnaissance</h3>
             <p>
-              Unlike active vulnerability scanners such as Nmap or Nikto, Google Hacking sends <strong>zero packets directly to the target infrastructure</strong> during the discovery phase. Instead, the analyst queries Google's cached inverted index. Because Googlebot continuously crawls public web servers, misconfigurations — such as open Apache directory listings, exposed <code>.env</code> secrets, or unauthenticated dashboards — become searchable worldwide within hours of deployment.
+              Unlike active scanners (Nmap, Nikto), Google Hacking sends <strong>no direct traffic to the target server</strong> during discovery. Queries run strictly against Google's public index. Whenever Googlebot crawls an unprotected directory, backup archive, or config file, that asset becomes searchable.
             </p>
             <p>
-              Security professionals and penetration testers use dorking during the initial reconnaissance phase (mapped to <strong>MITRE ATT&amp;CK T1593.002</strong>) to evaluate an organization's external attack surface from an adversary's exact perspective.
+              Penetration testers use this step early in reconnaissance (<strong>MITRE ATT&amp;CK T1593.002</strong>) to see what an external attacker can discover before sending a single active request.
             </p>
           </article>
 
           <article class="g-card">
             <div class="card-accent-bar g-bg-red"></div>
-            <h3>Why Search Engines Expose Sensitive Assets</h3>
-            <p>
-              Google does not break into private servers; it simply indexes whatever is publicly reachable without authentication. Exposure stems from four recurring operational failures:
-            </p>
+            <h3>Common Causes of Exposure</h3>
             <ul class="clean-list">
-              <li><strong>Missing access controls:</strong> Relying on obscure URLs ("security through obscurity") instead of HTTP authentication or firewall allowlists.</li>
-              <li><strong>Web server misconfigurations:</strong> Leaving directory auto-indexing enabled or serving backup files (<code>.bak</code>, <code>.sql</code>, <code>.zip</code>) inside the public web root.</li>
-              <li><strong>Verbose error handling:</strong> Exposing production stack traces, SQL syntax errors, and server paths to public HTTP responses.</li>
-              <li><strong>Unmonitored file uploads &amp; cloud buckets:</strong> Publishing internal PDFs, spreadsheets, or public object storage buckets without <code>noindex</code> directives.</li>
+              <li><strong>Missing authentication:</strong> Leaving admin pages or staging apps reachable by URL alone.</li>
+              <li><strong>Server misconfigurations:</strong> Directory listing enabled or backups (<code>.bak</code>, <code>.sql</code>, <code>.zip</code>) left in the web root.</li>
+              <li><strong>Debug mode in production:</strong> Verbose stack traces and SQL errors rendered in HTTP responses.</li>
+              <li><strong>Unprotected files &amp; buckets:</strong> Public PDFs, spreadsheets, or cloud storage buckets indexed without <code>noindex</code>.</li>
             </ul>
           </article>
         </div>
 
         <!-- Visual Pipeline Diagram -->
         <div class="diagram-panel">
-          <div class="diagram-title">How Passive Google Dorking Works</div>
+          <div class="diagram-title">How Google Dorking Works</div>
           <div class="pipeline">
             <div class="pipe-step">
               <span class="pipe-num g-bg-blue">1</span>
-              <h4>Misconfigured Asset</h4>
-              <p>Server exposes public files, logs, or admin routes without authentication.</p>
+              <h4>Public Exposure</h4>
+              <p>A file, folder, or panel is left reachable without auth.</p>
             </div>
             <div class="pipe-arrow" aria-hidden="true">&rarr;</div>
             <div class="pipe-step">
               <span class="pipe-num g-bg-red">2</span>
-              <h4>Automated Crawling</h4>
-              <p>Googlebot discovers links, parses HTML/PDF/text, and stores metadata.</p>
+              <h4>Googlebot Crawl</h4>
+              <p>Googlebot follows links and parses HTML, PDF, and text files.</p>
             </div>
             <div class="pipe-arrow" aria-hidden="true">&rarr;</div>
             <div class="pipe-step">
               <span class="pipe-num g-bg-yellow">3</span>
-              <h4>Inverted Index</h4>
-              <p>URLs, titles, file extensions, and body strings become queryable globally.</p>
+              <h4>Search Index</h4>
+              <p>URLs, titles, extensions, and body keywords are stored.</p>
             </div>
             <div class="pipe-arrow" aria-hidden="true">&rarr;</div>
             <div class="pipe-step">
               <span class="pipe-num g-bg-green">4</span>
-              <h4>Crafted Dork Query</h4>
-              <p>Analyst combines operators to isolate high-risk exposures in seconds.</p>
+              <h4>Dork Query</h4>
+              <p>Combined operators filter the index down to exposed assets.</p>
             </div>
           </div>
         </div>
@@ -184,9 +176,9 @@
         <div class="callout-box">
           <div class="callout-bar g-bg-yellow"></div>
           <div>
-            <h4>Scope, Ethics &amp; Legal Responsibility</h4>
+            <h4>Legal &amp; Ethical Boundary</h4>
             <p>
-              Searching public Google results is passive and legal, but <strong>accessing unauthorized accounts, downloading private data, or exploiting discovered vulnerabilities without explicit written permission is illegal</strong> (e.g., under the Czech Criminal Code &sect; 230 and EU Directive 2013/40/EU). All demonstrations in this project strictly use benign public metadata or controlled local lab simulations.
+              Running public search queries is passive, but <strong>accessing unauthorized accounts, downloading private data, or exploiting discovered weaknesses without written authorization is illegal</strong> (Czech Criminal Code &sect; 230 / EU Directive 2013/40/EU). All examples here use benign public metadata or local lab simulations.
             </p>
           </div>
         </div>
@@ -200,9 +192,9 @@
       <div class="container">
         <div class="section-header">
           <span class="section-tag">Section 03 &middot; Current State of the Art</span>
-          <h2>Evolution &amp; Modern OSINT Landscape</h2>
+          <h2>Evolution &amp; Current Landscape</h2>
           <p class="section-lead">
-            Since Johnny Long formalized Google Hacking in the early 2000s, both search-engine architectures and offensive reconnaissance ecosystems have evolved dramatically. Today, Google Dorking sits alongside specialized internet-wide scanners and automated Attack Surface Management (ASM) platforms.
+            First documented by Johnny Long in the early 2000s, Google Dorking is now maintained through the Exploit-DB Google Hacking Database (GHDB, 7,500+ entries) and used alongside specialized engines such as Shodan, Censys, and GitHub Code Search.
           </p>
         </div>
 
@@ -211,96 +203,79 @@
           <div class="timeline-card">
             <span class="year-badge g-bg-blue">2002 - 2004</span>
             <h3>Origins &amp; GHDB</h3>
-            <p>Johnny Long publishes the first Google Hacking Database (GHDB) and <em>Google Hacking for Penetration Testers</em>, cataloguing hundreds of queries revealing default installs and exposed passwords.</p>
+            <p>Johnny Long publishes the GHDB and <em>Google Hacking for Penetration Testers</em>, documenting queries for exposed installs and password files.</p>
           </div>
           <div class="timeline-card">
             <span class="year-badge g-bg-red">2010 - 2018</span>
-            <h3>Exploit-DB &amp; Automation</h3>
-            <p>Offensive Security adopts and expands the GHDB on Exploit-DB. Automated wrappers (GoogD0rker, Pagodo, DorkScout) emerge alongside specialized engines like Shodan and Censys.</p>
+            <h3>Exploit-DB &amp; Wrappers</h3>
+            <p>OffSec takes over GHDB maintenance. Scripts like Pagodo and GoogD0rker appear, while Shodan and Censys cover network-layer scanning.</p>
           </div>
           <div class="timeline-card">
             <span class="year-badge g-bg-yellow">2019 - 2023</span>
-            <h3>Cloud &amp; SaaS Dorking</h3>
-            <p>Targets shift from self-hosted Apache directories to misconfigured AWS S3 buckets, Google Cloud Storage, Trello boards, exposed Postman collections, and leaked GitHub tokens.</p>
+            <h3>Cloud &amp; SaaS Targets</h3>
+            <p>Focus shifts toward public AWS S3 buckets, Google Cloud Storage, exposed Postman docs, and leaked API tokens on GitHub.</p>
           </div>
           <div class="timeline-card">
             <span class="year-badge g-bg-green">2024 - 2026</span>
-            <h3>Strict Rate Limits &amp; AI OSINT</h3>
-            <p>Google retires legacy <code>cache:</code> links, tightens anti-bot CAPTCHAs, and filters low-quality index spam. Meanwhile, LLM-assisted OSINT agents chain multi-engine queries automatically.</p>
+            <h3>Limits &amp; Deprecations</h3>
+            <p>Google removes legacy operators (<code>link:</code>, <code>info:</code>, native <code>cache:</code>) and enforces strict CAPTCHAs against automated scraping.</p>
           </div>
         </div>
 
         <!-- Comparison Table -->
         <div class="table-card">
           <div class="table-header">
-            <h3>Comparison of Modern Passive Reconnaissance Engines</h3>
-            <span class="table-note">Positioning Google Dorking within modern OSINT workflows</span>
+            <h3>Comparison of Passive Reconnaissance Engines</h3>
           </div>
           <div class="table-scroll">
             <table class="data-table">
               <thead>
                 <tr>
                   <th>Platform</th>
-                  <th>Indexed Layer</th>
-                  <th>Primary Strength</th>
-                  <th>Key Limitation</th>
+                  <th>Scope</th>
+                  <th>Main Strength</th>
+                  <th>Main Limitation</th>
                   <th>Typical Finding</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
                   <td><strong>Google Search (GHDB)</strong></td>
-                  <td>L7 Web content, PDFs, Office docs, URLs</td>
-                  <td>Unmatched full-text &amp; document indexing; zero cost</td>
-                  <td>Aggressive CAPTCHA on automation; deprecated operators</td>
+                  <td>Web pages, PDFs, Office files, URLs</td>
+                  <td>Broad document indexing, free manual use</td>
+                  <td>Strict CAPTCHAs on scripts, retired operators</td>
                   <td>Exposed PDFs, <code>.env</code> files, open directories, SQL dumps</td>
                 </tr>
                 <tr>
                   <td><strong>Shodan</strong></td>
-                  <td>L3/L4/L7 Banners, ports, TLS certs, ICS/IoT</td>
-                  <td>Direct IP/port querying across non-HTTP protocols</td>
-                  <td>Requires paid API tiers; does not index document interiors</td>
-                  <td>Open MongoDB/Redis instances, RDP ports, SCADA/PLC panels</td>
+                  <td>IP banners, open ports, TLS certs, IoT</td>
+                  <td>Covers non-HTTP services and direct ports</td>
+                  <td>Paid API tiers; does not index document interiors</td>
+                  <td>Open MongoDB/Redis, RDP ports, SCADA panels</td>
                 </tr>
                 <tr>
                   <td><strong>Censys</strong></td>
                   <td>TLS/X.509 certificates, IPv4/IPv6 hosts</td>
-                  <td>High-precision certificate transparency &amp; host attribution</td>
-                  <td>Limited web application content visibility</td>
-                  <td>Shadow subdomains, expired TLS endpoints, staging hosts</td>
+                  <td>Certificate transparency and host attribution</td>
+                  <td>Limited visibility into web app file contents</td>
+                  <td>Shadow subdomains, staging hosts, expired certs</td>
                 </tr>
                 <tr>
-                  <td><strong>GitHub Code Search</strong></td>
-                  <td>Public repositories, commits, gists</td>
-                  <td>Regex search across live source code and commit history</td>
-                  <td>Only covers developer code hosted on GitHub</td>
-                  <td>Hardcoded API keys, AWS credentials, private SSH keys</td>
+                  <td><strong>GitHub Search</strong></td>
+                  <td>Public repos, commits, gists</td>
+                  <td>Regex search over source code and history</td>
+                  <td>Limited to code hosted on GitHub</td>
+                  <td>Hardcoded API keys, cloud secrets, private keys</td>
                 </tr>
                 <tr>
                   <td><strong>Bing / DuckDuckGo</strong></td>
-                  <td>L7 Web content &amp; IP co-hosting (<code>ip:</code>)</td>
-                  <td>Bing supports <code>ip:</code> virtual host discovery; less strict scraping</td>
-                  <td>Smaller document index than Google</td>
-                  <td>Co-hosted virtual domains, alternate cached pages</td>
+                  <td>Web content &amp; Bing <code>ip:</code> operator</td>
+                  <td>Co-hosted domain lookup via <code>ip:</code></td>
+                  <td>Smaller file index than Google</td>
+                  <td>Shared-hosting domains, alternate indexed pages</td>
                 </tr>
               </tbody>
             </table>
-          </div>
-        </div>
-
-        <!-- Key Modern Changes -->
-        <div class="three-col-grid">
-          <div class="g-mini-card">
-            <h4>Exploit-DB GHDB Scale</h4>
-            <p>Maintained by OffSec, the modern GHDB contains over <strong>7,500 curated dorks</strong> organized into 14 categories, including Footholds, Files Containing Passwords, Sensitive Directories, and Network or Vulnerability Data.</p>
-          </div>
-          <div class="g-mini-card">
-            <h4>Operator Deprecations</h4>
-            <p>Google progressively retired <code>link:</code>, <code>info:</code>, <code>+</code>, and in 2024 removed its native <code>cache:</code> viewer (redirecting historical snapshots toward the Wayback Machine), forcing analysts to adapt workflows.</p>
-          </div>
-          <div class="g-mini-card">
-            <h4>Anti-Automation Barriers</h4>
-            <p>Automated scraping now triggers rapid IP throttling and interactive CAPTCHAs. Legitimate security teams rely on the Programmable Search Engine API, SerpAPI, or manual targeted dorking.</p>
           </div>
         </div>
       </div>
@@ -630,100 +605,106 @@
           </div>
 
           <div class="eval-grid">
-            <!-- Quantitative Evaluation Bars -->
+            <!-- Practical Evaluation Table (honest qualitative assessment, no invented numbers) -->
             <div class="terminal-panel eval-chart-panel">
-              <h4>Empirical Evaluation by Dork Category (Controlled Benchmark)</h4>
+              <h4>Practical Evaluation by Dork Category</h4>
               <p class="muted-mono">
-                Evaluated across 60 structured test queries comparing <strong>Signal Precision</strong> (true security-relevant findings vs. SEO spam/tutorials/honeypots) and <strong>Typical Exposure Severity</strong>.
+                Comparison of common dork categories based on observed false-positive noise, reliability on a scoped target, and security impact.
               </p>
 
-              <div class="bar-chart">
-                <div class="bar-row">
-                  <div class="bar-meta">
-                    <span>Subdomain &amp; Host Enumeration (<code>site:*.tld -www</code>)</span>
-                    <strong>92% Precision &middot; Low-Med Risk</strong>
-                  </div>
-                  <div class="bar-track"><div class="bar-fill" style="width: 92%;"></div></div>
-                </div>
-                <div class="bar-row">
-                  <div class="bar-meta">
-                    <span>Sensitive Public Documents (<code>filetype:pdf/xlsx</code>)</span>
-                    <strong>78% Precision &middot; Medium Risk</strong>
-                  </div>
-                  <div class="bar-track"><div class="bar-fill" style="width: 78%;"></div></div>
-                </div>
-                <div class="bar-row">
-                  <div class="bar-meta">
-                    <span>Open Directory Listings (<code>intitle:"index of"</code>)</span>
-                    <strong>68% Precision &middot; High Risk</strong>
-                  </div>
-                  <div class="bar-track"><div class="bar-fill" style="width: 68%;"></div></div>
-                </div>
-                <div class="bar-row">
-                  <div class="bar-meta">
-                    <span>Admin Portals &amp; Dashboards (<code>inurl:admin</code>)</span>
-                    <strong>61% Precision &middot; High Risk</strong>
-                  </div>
-                  <div class="bar-track"><div class="bar-fill" style="width: 61%;"></div></div>
-                </div>
-                <div class="bar-row">
-                  <div class="bar-meta">
-                    <span>Exposed Config / <code>.env</code> / SQL Dumps</span>
-                    <strong>34% Precision &middot; Critical Risk</strong>
-                  </div>
-                  <div class="bar-track"><div class="bar-fill bar-fill-warn" style="width: 34%;"></div></div>
-                </div>
-                <div class="bar-row">
-                  <div class="bar-meta">
-                    <span>Stack Traces &amp; SQL Error Signatures</span>
-                    <strong>27% Precision &middot; Med-High Risk</strong>
-                  </div>
-                  <div class="bar-track"><div class="bar-fill bar-fill-warn" style="width: 27%;"></div></div>
-                </div>
+              <div class="table-scroll">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Category</th>
+                      <th>Noise / False Positives</th>
+                      <th>Scoped Reliability</th>
+                      <th>Impact</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Subdomains (<code>site:*.tld -www</code>)</td>
+                      <td>Very low</td>
+                      <td>High</td>
+                      <td>Low-Med</td>
+                    </tr>
+                    <tr>
+                      <td>Public Docs (<code>filetype:pdf/xlsx</code>)</td>
+                      <td>Low</td>
+                      <td>High</td>
+                      <td>Medium</td>
+                    </tr>
+                    <tr>
+                      <td>Open Directories (<code>intitle:"index of"</code>)</td>
+                      <td>Moderate (mirrors)</td>
+                      <td>Medium-High</td>
+                      <td>High</td>
+                    </tr>
+                    <tr>
+                      <td>Admin Panels (<code>inurl:admin</code>)</td>
+                      <td>Moderate (docs/blogs)</td>
+                      <td>Medium</td>
+                      <td>High</td>
+                    </tr>
+                    <tr>
+                      <td>Configs / Dumps (<code>.env</code>, <code>.sql</code>)</td>
+                      <td>High globally (tutorials, honeypots)</td>
+                      <td>Low globally / High if misconfigured</td>
+                      <td>Critical</td>
+                    </tr>
+                    <tr>
+                      <td>Stack Traces &amp; SQL Errors</td>
+                      <td>High (forums, Q&amp;A sites)</td>
+                      <td>Low-Medium</td>
+                      <td>Med-High</td>
+                    </tr>
+                  </tbody>
+                </table>
               </div>
 
               <div class="eval-takeaway">
-                <strong>Key Finding:</strong> Broad credential dorks suffer from high false-positive rates (65%+ tutorials, blog posts, GitHub mirrors, and honeypots). However, when tightly scoped to a single organization via <code>site:</code> + negative exclusions (<code>-</code>), precision climbs sharply while remaining completely undetectable in target firewall logs.
+                <strong>Summary:</strong> Global dorks return mostly tutorials, documentation, and honeypots. Scoping strictly with <code>site:</code> and exclusions (<code>-site:www</code>) removes most noise while staying invisible to target firewall logs.
               </div>
             </div>
 
             <!-- Defense-in-Depth Matrix -->
             <div class="terminal-panel eval-defense-panel">
-              <h4>Defensive Hardening &amp; Remediation Controls</h4>
+              <h4>Countermeasures &amp; Hardening</h4>
               <div class="defense-list">
                 <div class="defense-item">
                   <span class="def-badge def-bad">[INSUFFICIENT]</span>
                   <div>
-                    <h5>Relying Solely on <code>robots.txt</code></h5>
-                    <p>Per RFC 9309, <code>robots.txt</code> is advisory and publicly readable. Listing <code>Disallow: /secret-admin/</code> acts as a reconnaissance map for attackers and does not block direct URL access.</p>
+                    <h5>Relying only on <code>robots.txt</code></h5>
+                    <p><code>robots.txt</code> (RFC 9309) is public and advisory. Listing <code>Disallow: /backup/</code> tells attackers where sensitive paths are without blocking direct access.</p>
                   </div>
                 </div>
                 <div class="defense-item">
                   <span class="def-badge def-good">[REQUIRED]</span>
                   <div>
-                    <h5>Enforce Server-Side Authentication &amp; Network ACLs</h5>
-                    <p>Protect admin panels, staging environments, and backups behind SSO/MFA, VPNs, or IP allowlists returning HTTP <code>401/403</code> so crawlers cannot fetch them.</p>
+                    <h5>Authentication &amp; IP Restrictions</h5>
+                    <p>Put admin portals, staging hosts, and backups behind login/MFA or VPN allowlists returning HTTP <code>401/403</code>.</p>
                   </div>
                 </div>
                 <div class="defense-item">
                   <span class="def-badge def-good">[REQUIRED]</span>
                   <div>
-                    <h5>Disable Directory Listing &amp; Block Sensitive Extensions</h5>
-                    <p>Configure Apache <code>Options -Indexes</code> or Nginx <code>autoindex off;</code> and explicitly deny HTTP access to <code>.env</code>, <code>.git</code>, <code>.sql</code>, <code>.bak</code>, and <code>.log</code> files.</p>
+                    <h5>Disable Auto-Indexing &amp; Block Sensitive Files</h5>
+                    <p>Set Apache <code>Options -Indexes</code> or Nginx <code>autoindex off;</code> and deny HTTP access to <code>.env</code>, <code>.git</code>, <code>.sql</code>, <code>.bak</code>, and <code>.log</code>.</p>
                   </div>
                 </div>
                 <div class="defense-item">
                   <span class="def-badge def-good">[REQUIRED]</span>
                   <div>
-                    <h5><code>X-Robots-Tag: noindex, nofollow</code> &amp; Search Console</h5>
-                    <p>Apply HTTP response headers for non-HTML files (PDF, CSV, DOCX) that should never be indexed, and use Google Search Console's Removals tool immediately after rotating any leaked secret.</p>
+                    <h5><code>X-Robots-Tag: noindex</code> &amp; Removals</h5>
+                    <p>Add <code>X-Robots-Tag: noindex, nofollow</code> on private non-HTML files, rotate leaked secrets immediately, and request removal in Google Search Console.</p>
                   </div>
                 </div>
                 <div class="defense-item">
                   <span class="def-badge def-good">[PROACTIVE]</span>
                   <div>
-                    <h5>Continuous Self-Dorking in DevSecOps</h5>
-                    <p>Run periodic authorized dork audits against your own domains and automate pre-commit secret scanning to catch exposures before Googlebot indexes them.</p>
+                    <h5>Periodic Self-Dorking</h5>
+                    <p>Run authorized dork checks on your own domains and secret scanning in CI/CD before crawlers index accidental leaks.</p>
                   </div>
                 </div>
               </div>
@@ -740,9 +721,9 @@
       <div class="container">
         <div class="section-header">
           <span class="section-tag">Section 05 &middot; Own Opinion &amp; Own Contribution</span>
-          <h2>Critical Perspective &amp; Interactive Security Tools</h2>
+          <h2>Personal Opinion &amp; Interactive Tools</h2>
           <p class="section-lead">
-            Beyond theoretical documentation, this section presents a critical assessment of why Google Hacking persists in 2026 and introduces two original, client-side interactive security tools built specifically for this project.
+            Personal takeaways from studying Google Hacking, followed by two small client-side tools built for this project.
           </p>
         </div>
 
@@ -751,27 +732,27 @@
           <div class="sub-header-row">
             <div>
               <span class="sub-index">5.1</span>
-              <h3>Personal Opinion &amp; Critical Analysis</h3>
+              <h3>Personal Opinion</h3>
             </div>
           </div>
 
           <div class="opinion-grid">
             <article class="terminal-card">
-              <h4>1. Google Hacking Is a Configuration Problem, Not a Google Bug</h4>
+              <h4>1. Misconfiguration, Not a Google Bug</h4>
               <p>
-                A frequent misconception among junior developers is treating Google Dorking as an "exploit" against Google. In reality, search engines simply act as a high-speed mirror of public misconfigurations. As long as teams deploy staging servers without authentication, commit debug configs, or assume "nobody will guess this URL," passive search indexing will remain a top-tier initial access vector.
+                Google Hacking is often mistaken for a flaw in Google itself. In practice, Google only indexes what administrators leave public. As long as staging servers, backups, or debug pages stay reachable without login, simple search queries will keep finding them.
               </p>
             </article>
             <article class="terminal-card">
-              <h4>2. The Paradox of <code>robots.txt</code></h4>
+              <h4>2. The <code>robots.txt</code> Trap</h4>
               <p>
-                In practice, <code>robots.txt</code> often hurts security when misused by teams who mistake crawl-budget management for access control. Security engineers routinely inspect <code>/robots.txt</code> first because organizations inadvertently advertise their most sensitive paths (<code>/db_backups/</code>, <code>/internal-portal/</code>). True exclusion requires authentication first and <code>X-Robots-Tag: noindex</code> second.
+                During testing, one clear takeaway is how often <code>robots.txt</code> is confused with access control. Writing private paths like <code>/admin-backup/</code> inside a public text file actually helps reconnaissance. Real protection has to happen at the web server and auth layer.
               </p>
             </article>
             <article class="terminal-card">
-              <h4>3. AI Search Will Amplify Unintended Exposure</h4>
+              <h4>3. Still Useful Today, With Limits</h4>
               <p>
-                Traditional Google Dorking required knowing exact operator syntax. Emerging AI-assisted search summaries and autonomous LLM agents lower that barrier dramatically: instead of manually testing 30 dorks, an automated agent can correlate public documents, exposed subdomains, and employee metadata in seconds — making proactive Attack Surface Management mandatory even for small organizations.
+                Even with CAPTCHAs and retired operators like <code>cache:</code>, manual scoped dorking remains one of the fastest free checks an administrator or pentester can run before touching active tools. It takes two minutes and requires zero infrastructure.
               </p>
             </article>
           </div>
@@ -938,44 +919,23 @@
       <div class="container">
         <div class="section-header">
           <span class="section-tag">Section 06 &middot; Conclusion</span>
-          <h2>Key Takeaways &amp; Security Outlook</h2>
-          <p class="section-lead">
-            Advanced Google Hacking demonstrates a fundamental principle of information security: <strong>anything exposed to the public internet without explicit access control will eventually be discovered, indexed, and catalogued.</strong>
-          </p>
+          <h2>Conclusion</h2>
         </div>
 
-        <div class="conclusion-grid">
-          <article class="g-card">
-            <div class="card-accent-bar g-bg-blue"></div>
-            <h3>High-Impact Passive Reconnaissance</h3>
-            <p>
-              By combining a compact set of search operators (<code>site:</code>, <code>filetype:</code>, <code>inurl:</code>, <code>intitle:</code>, <code>intext:</code>, and boolean exclusions), security analysts can map subdomains, locate open directories, and identify leaked documents without sending a single probe directly to target servers.
-            </p>
-          </article>
-
-          <article class="g-card">
-            <div class="card-accent-bar g-bg-red"></div>
-            <h3>Precision Requires Scoping</h3>
-            <p>
-              Our evaluation confirms that generic global dorks generate substantial noise (tutorials, mirrors, and honeypots). However, target-scoped dorks paired with exclusion filters yield high-precision intelligence that rivals commercial attack-surface discovery tools at zero cost.
-            </p>
-          </article>
-
-          <article class="g-card">
-            <div class="card-accent-bar g-bg-yellow"></div>
-            <h3>Defense Through Architecture, Not Obscurity</h3>
-            <p>
-              Preventing search-engine data leakage requires architectural controls: strict server-side authentication, disabled directory indexing, blocked access to configuration/backup extensions, proper <code>X-Robots-Tag</code> headers, and immediate credential rotation when an exposure occurs.
-            </p>
-          </article>
-
-          <article class="g-card">
-            <div class="card-accent-bar g-bg-green"></div>
-            <h3>Proactive Continuous Auditing</h3>
-            <p>
-              Integrating periodic self-dorking, <code>robots.txt</code> hygiene checks, and automated secret detection into CI/CD pipelines allows organizations to discover and remediate public leaks before malicious actors or automated AI crawlers exploit them.
-            </p>
-          </article>
+        <div class="g-card conclusion-box">
+          <div class="card-accent-bar g-bg-blue"></div>
+          <p>
+            Google Hacking shows that anything left reachable on the public web without proper access control will eventually be crawled and indexed. Using a handful of operators (<code>site:</code>, <code>filetype:</code>, <code>inurl:</code>, <code>intitle:</code>, <code>intext:</code>, and exclusions), it is possible to map subdomains, find open directories, and identify leaked documents passively without sending traffic to the target server.
+          </p>
+          <p>
+            While global dorks contain a lot of noise, targeted queries scoped to a specific domain remain an effective reconnaissance and self-audit method. Preventing these exposures does not depend on hiding URLs in <code>robots.txt</code>, but on enforcing solid server-side basics:
+          </p>
+          <ul class="clean-list">
+            <li>Require authentication and IP/VPN restrictions on admin, staging, and backup endpoints.</li>
+            <li>Disable web-server directory listing and deny HTTP access to <code>.env</code>, <code>.git</code>, <code>.sql</code>, and <code>.bak</code> files.</li>
+            <li>Use <code>X-Robots-Tag: noindex</code> for non-HTML files that should never appear in search results.</li>
+            <li>Audit your own public domain periodically with the same queries an external tester would use.</li>
+          </ul>
         </div>
       </div>
     </section>
@@ -987,10 +947,7 @@
       <div class="container">
         <div class="section-header">
           <span class="section-tag">Section 07 &middot; References</span>
-          <h2>Bibliography &amp; Authoritative Sources</h2>
-          <p class="section-lead">
-            Academic, standards-based, and industry references used throughout the research, evaluation, and defensive recommendations of this project.
-          </p>
+          <h2>References</h2>
         </div>
 
         <ol class="references-list">
