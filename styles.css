@@ -1129,6 +1129,18 @@ body.hacker-mode .nav-toggle span {
   letter-spacing: 0.04em;
 }
 
+.hud-sec-tag {
+  margin-bottom: 0.35rem;
+}
+
+.hud-section-title {
+  margin: 0;
+  font-size: clamp(1.2rem, 2vw, 1.55rem);
+  line-height: 1.25;
+  color: var(--crt-green);
+  text-shadow: var(--crt-glow);
+}
+
 /* Sub-blocks inside Sections 4 & 5 */
 .sub-block {
   margin-bottom: 2.35rem;
