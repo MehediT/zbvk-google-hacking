@@ -459,7 +459,6 @@
      7. SECTION 5.2B ROBOTS.TXT EXPOSURE & HARDENING AUDITOR
      ------------------------------------------------------------------------ */
   const robotsInput = document.getElementById('robots-input');
-  const runAuditBtn = document.getElementById('run-robots-audit');
   const scoreValEl = document.getElementById('audit-score-val');
   const gradeEl = document.getElementById('audit-grade');
   const summaryEl = document.getElementById('audit-summary');
@@ -585,11 +584,8 @@ location ~* \\.(pdf|xlsx|csv)$ {
     });
   });
 
-  if (runAuditBtn) {
-    runAuditBtn.addEventListener('click', analyzeRobotsTxt);
-  }
-
   if (robotsInput) {
+    robotsInput.addEventListener('input', analyzeRobotsTxt);
     robotsInput.value = robotsSamples.vulnerable;
     analyzeRobotsTxt();
   }
