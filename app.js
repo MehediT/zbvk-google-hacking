@@ -72,9 +72,13 @@
 
   /* Subtle live binary refresh in the 4-quadrant HUD top-left panel */
   const hudStream = document.getElementById('hud-binary-stream');
+  const hackedZone = document.getElementById('hacked-zone');
+  const siteHeader = document.getElementById('site-header');
+  let zoneVisible = false;
+
   if (hudStream && !reducedMotion) {
     window.setInterval(() => {
-      if (!document.body.classList.contains('hacker-mode')) return;
+      if (!zoneVisible) return;
       const rows = [];
       for (let r = 0; r < 5; r++) {
         const blocks = [
@@ -94,18 +98,15 @@
   }
 
   /* ------------------------------------------------------------------------
-     2. 3-ACT SCROLL THEME TRANSITION ENGINE
-        Sections 1-3 -> Google Light Mode
-        Sections 4-5 -> CRT Hacker Terminal Mode
-        Sections 6-7 -> Return to Google Light Mode
+     2. HARD-CUT SCROLL ENGINE (NO FADE)
+        - Header snaps instantaneously at the exact pixel it crosses #hacked-zone
+        - Binary canvas runs only while #hacked-zone is visible in the viewport
      ------------------------------------------------------------------------ */
-  const section4 = document.getElementById('section-4');
-  const section6 = document.getElementById('section-6');
   const progressBar = document.getElementById('reading-progress');
   const navLinks = Array.from(document.querySelectorAll('.main-nav a'));
-  const trackedSections = Array.from(document.querySelectorAll('main > section[id]'));
+  const trackedSections = Array.from(document.querySelectorAll('main section[id]'));
 
-  let currentAct = 'google-start';
+  let headerInHacker = false;
   let scrollTicking = false;
 
   function updateScrollState() {
@@ -118,38 +119,35 @@
       progressBar.style.width = `${progress.toFixed(2)}%`;
     }
 
-    // Viewport probe point (42% down the screen) for clean, predictable transitions
-    const probeY = scrollY + window.innerHeight * 0.42;
+    if (hackedZone) {
+      const rect = hackedZone.getBoundingClientRect();
+      const headerH = siteHeader ? siteHeader.offsetHeight : 64;
 
-    if (section4 && section6) {
-      const startHackerY = section4.offsetTop;
-      const endHackerY = section6.offsetTop;
-
-      let nextAct = 'google-start';
-      if (probeY >= startHackerY && probeY < endHackerY) {
-        nextAct = 'hacker';
-      } else if (probeY >= endHackerY) {
-        nextAct = 'google-end';
-      }
-
-      if (nextAct !== currentAct) {
-        currentAct = nextAct;
-        if (nextAct === 'hacker') {
-          document.body.classList.add('hacker-mode');
-          document.body.classList.remove('google-mode');
+      // Binary canvas runs whenever any part of #hacked-zone is on screen
+      const nowVisible = rect.bottom > 0 && rect.top < window.innerHeight;
+      if (nowVisible !== zoneVisible) {
+        zoneVisible = nowVisible;
+        if (zoneVisible) {
           startBinaryCanvas();
         } else {
-          document.body.classList.remove('hacker-mode');
-          document.body.classList.add('google-mode');
           stopBinaryCanvas();
         }
+      }
+
+      // Sticky header snaps cleanly at the exact top/bottom green cut of #hacked-zone
+      const nowInHacker = rect.top <= headerH && rect.bottom > headerH;
+      if (nowInHacker !== headerInHacker) {
+        headerInHacker = nowInHacker;
+        document.body.classList.toggle('hacker-mode', headerInHacker);
+        document.body.classList.toggle('google-mode', !headerInHacker);
       }
     }
 
     // Highlight active section in sticky navigation
     let activeId = 'section-1';
     for (const sec of trackedSections) {
-      if (scrollY + 140 >= sec.offsetTop) {
+      const secTop = sec.getBoundingClientRect().top + scrollY;
+      if (scrollY + 140 >= secTop) {
         activeId = sec.id;
       }
     }

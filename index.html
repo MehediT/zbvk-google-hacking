@@ -7,15 +7,10 @@
   <meta name="description" content="ZBVK Semestral Project (440-2320/02) at VSB-TUO Ostrava: Advanced Google Hacking — methods, attack vectors, practical demonstrations, evaluation, and defensive hardening.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body class="google-mode">
-  <!-- Background visual layers (active only in Hacker Mode: Sections 4 & 5) -->
-  <canvas id="binary-canvas" aria-hidden="true"></canvas>
-  <div class="crt-grid-overlay" aria-hidden="true"></div>
-  <div class="crt-scanlines" aria-hidden="true"></div>
-
   <!-- Reading progress bar -->
   <div class="progress-track" aria-hidden="true">
     <div id="reading-progress" class="progress-bar"></div>
@@ -29,16 +24,16 @@
           <span class="g-blue">G</span><span class="g-red">o</span><span class="g-yellow">o</span><span class="g-blue">g</span><span class="g-green">l</span><span class="g-red">e</span>
           <span class="brand-sub">Hacking</span>
         </span>
-        <span class="brand-hacker" aria-hidden="true">root@zbvk:~/dorking#</span>
+        <span class="brand-hacker" aria-hidden="true">&gt;_ root@zbvk_</span>
       </a>
 
       <nav class="main-nav" aria-label="Project sections">
-        <a href="#section-2" data-section="section-2">Intro</a>
-        <a href="#section-3" data-section="section-3">State of the Art</a>
-        <a href="#section-4" data-section="section-4">Attacks &amp; Demo</a>
-        <a href="#section-5" data-section="section-5">Contribution</a>
-        <a href="#section-6" data-section="section-6">Conclusion</a>
-        <a href="#section-7" data-section="section-7">References</a>
+        <a href="#section-2" data-section="section-2"><span class="nav-g">Intro</span><span class="nav-h">./intro.md</span></a>
+        <a href="#section-3" data-section="section-3"><span class="nav-g">State of the Art</span><span class="nav-h">./state.sys</span></a>
+        <a href="#section-4" data-section="section-4"><span class="nav-g">Attacks &amp; Demo</span><span class="nav-h">./attacks.exe</span></a>
+        <a href="#section-5" data-section="section-5"><span class="nav-g">Contribution</span><span class="nav-h">./lab.sh</span></a>
+        <a href="#section-6" data-section="section-6"><span class="nav-g">Conclusion</span><span class="nav-h">./concl.txt</span></a>
+        <a href="#section-7" data-section="section-7"><span class="nav-g">References</span><span class="nav-h">./refs.bib</span></a>
       </nav>
 
       <div class="header-right">
@@ -308,22 +303,34 @@
             <p>Automated scraping now triggers rapid IP throttling and interactive CAPTCHAs. Legitimate security teams rely on the Programmable Search Engine API, SerpAPI, or manual targeted dorking.</p>
           </div>
         </div>
-
-        <!-- Threshold Transition Banner leading into Hacker Mode -->
-        <div class="threshold-banner" aria-label="Entering Technical Analysis and Hacker Terminal Mode">
-          <div class="threshold-inner">
-            <span class="threshold-tag">[ENTERING TECHNICAL ANALYSIS &middot; SECTIONS 04 &ndash; 05]</span>
-            <p>Scrolling below switches from the public search surface to the offensive &amp; defensive reconnaissance terminal.</p>
-          </div>
-        </div>
       </div>
     </section>
 
     <!-- ================================================================ -->
-    <!-- SECTION 4: DETAILED DESCRIPTION, ATTACKS, DEMOS & EVALUATION     -->
-    <!-- (CRT HACKER TERMINAL MODE — INSPIRED BY UPLOADED IMAGE)          -->
+    <!-- HARD CUT ZONE: SECTIONS 4 & 5 (SHARP CRT TERMINAL MODE)          -->
     <!-- ================================================================ -->
-    <section id="section-4" class="section hacker-section" data-theme="hacker">
+    <div id="hacked-zone" class="hacked-zone">
+      <!-- Contained terminal background layers (strictly clipped to Sections 4-5) -->
+      <div class="hacked-backdrop" aria-hidden="true">
+        <div class="hacked-backdrop-sticky">
+          <canvas id="binary-canvas"></canvas>
+          <div class="crt-grid-overlay"></div>
+          <div class="crt-scanlines"></div>
+        </div>
+      </div>
+
+      <!-- Sharp visible cut header bar -->
+      <div class="hard-cut-bar" aria-label="Entering sharp terminal reconnaissance zone">
+        <div class="container hard-cut-inner">
+          <span class="cut-tag">&gt; ./enter_terminal_mode.sh --sections=04,05</span>
+          <span class="cut-meta">[MODE: SHARP_CRT // READONLY_PASSIVE_LAB]</span>
+        </div>
+      </div>
+
+      <!-- ================================================================ -->
+      <!-- SECTION 4: DETAILED DESCRIPTION, ATTACKS, DEMOS & EVALUATION     -->
+      <!-- ================================================================ -->
+      <section id="section-4" class="section hacker-section" data-theme="hacker">
       <div class="container">
         <!-- 4-Quadrant CRT HUD echoing the reference visual -->
         <div class="crt-hud" aria-label="Reconnaissance terminal status display">
@@ -583,6 +590,10 @@
           </p>
 
           <div class="demo-console terminal-panel">
+            <div class="term-window-bar" aria-hidden="true">
+              <span class="win-dots"><i class="dot-r"></i><i class="dot-y"></i><i class="dot-g"></i></span>
+              <span class="win-title">terminal.app &mdash; recon_demo.sh</span>
+            </div>
             <div class="demo-tabs" role="tablist" aria-label="Practical dorking case studies">
               <button class="demo-tab active" role="tab" aria-selected="true" data-demo="case1">01 // Academic Surface Mapping</button>
               <button class="demo-tab" role="tab" aria-selected="false" data-demo="case2">02 // Open Directory &amp; Backup Lab</button>
@@ -776,7 +787,12 @@
             <span class="scope-chip">CLIENT-SIDE EDUCATIONAL TOOL</span>
           </div>
 
-          <div class="builder-grid terminal-panel">
+          <div class="terminal-panel">
+            <div class="term-window-bar" aria-hidden="true">
+              <span class="win-dots"><i class="dot-r"></i><i class="dot-y"></i><i class="dot-g"></i></span>
+              <span class="win-title">terminal.app &mdash; dork_builder.exe</span>
+            </div>
+            <div class="builder-grid">
             <div class="builder-controls">
               <div class="preset-row">
                 <span class="field-label">QUICK PRESETS:</span>
@@ -848,6 +864,7 @@
                 <p id="risk-mitigation" class="mitigation-text"></p>
               </div>
             </div>
+            </div>
           </div>
         </div>
 
@@ -861,7 +878,12 @@
             <span class="scope-chip">STATIC DEFENSIVE ANALYZER</span>
           </div>
 
-          <div class="auditor-grid terminal-panel">
+          <div class="terminal-panel">
+            <div class="term-window-bar" aria-hidden="true">
+              <span class="win-dots"><i class="dot-r"></i><i class="dot-y"></i><i class="dot-g"></i></span>
+              <span class="win-title">terminal.app &mdash; robots_auditor.sh</span>
+            </div>
+            <div class="auditor-grid">
             <div class="auditor-input-col">
               <div class="preset-row">
                 <span class="field-label">LOAD SAMPLE:</span>
@@ -894,18 +916,20 @@
                 <pre id="hardening-code"></pre>
               </div>
             </div>
-          </div>
-        </div>
-
-        <!-- Transition Back to Clean Google Mode -->
-        <div class="threshold-banner threshold-exit" aria-label="Closing hacker terminal mode and restoring Google safe view">
-          <div class="threshold-inner">
-            <span class="threshold-tag">[SESSION TERMINATED &middot; HARDENING VERIFIED &middot; RESTORING SAFE MODE]</span>
-            <p>Proceeding to Section 06 (Conclusion) &amp; Section 07 (References) in clean Google documentation view.</p>
+            </div>
           </div>
         </div>
       </div>
     </section>
+
+      <!-- Sharp visible exit cut bar -->
+      <div class="hard-cut-bar hard-cut-exit" aria-label="Exiting terminal mode and returning to clean Google view">
+        <div class="container hard-cut-inner">
+          <span class="cut-tag">&gt; exit 0 // session_closed</span>
+          <span class="cut-meta">[EOF :: RESTORING GOOGLE_LIGHT_INTERFACE -&gt; SECTIONS 06-07]</span>
+        </div>
+      </div>
+    </div>
 
     <!-- ================================================================ -->
     <!-- SECTION 6: CONCLUSION (RETURN TO GOOGLE LIGHT MODE)              -->
