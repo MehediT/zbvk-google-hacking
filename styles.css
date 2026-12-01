@@ -1677,14 +1677,23 @@ body.hacker-mode .nav-toggle span {
    SECTION 5.2 INTERACTIVE TOOLS (DORK BUILDER & ROBOTS AUDITOR)
    ========================================================================== */
 
-.builder-grid,
+.builder-grid {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
 .auditor-grid {
   display: grid;
   grid-template-columns: 1.05fr 0.95fr;
   overflow: hidden;
 }
 
-.builder-controls,
+.builder-controls {
+  padding: 1.65rem 1.85rem;
+  border-bottom: 1px solid var(--crt-border);
+}
+
 .auditor-input-col {
   padding: 1.65rem 1.85rem;
   border-right: 1px solid var(--crt-border);
@@ -1696,6 +1705,13 @@ body.hacker-mode .nav-toggle span {
   display: flex;
   flex-direction: column;
   gap: 1.1rem;
+}
+
+.query-action-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: stretch;
+  gap: 0.9rem;
 }
 
 .preset-row {
@@ -1726,8 +1742,8 @@ body.hacker-mode .nav-toggle span {
 
 .form-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0.9rem;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem 1.25rem;
 }
 
 .field-group {
@@ -2024,9 +2040,13 @@ body.hacker-mode .nav-toggle span {
   .conclusion-grid,
   .eval-grid,
   .practical-grid,
-  .builder-grid,
+  .query-action-row,
   .auditor-grid {
     grid-template-columns: 1fr;
+  }
+
+  .form-grid {
+    grid-template-columns: repeat(2, 1fr);
   }
 
   .demo-left,
