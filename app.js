@@ -251,47 +251,51 @@
      ------------------------------------------------------------------------ */
   const demoCases = {
     case1: {
-      query: 'site:*.vsb.cz -site:www.vsb.cz filetype:pdf "syllabus" OR "project"',
+      query: 'site:*.vsb.cz -site:www.vsb.cz filetype:pdf',
+      screenshot: 'assets/dork-01-vsb-subdomains-pdf.jpg',
+      screenshotAlt: 'Real Google Search capture for site:*.vsb.cz -site:www.vsb.cz filetype:pdf',
       lines: [
-        '[00:00.04] PARSING OPERATORS: site=*.vsb.cz | exclude=www.vsb.cz | ext=pdf',
-        '[00:00.19] MODE: Passive public search index lookup (0 direct packets sent)',
-        '[00:00.41] INDEX MATCHES: ~1,420 public documents across 14 academic subdomains',
-        '[00:00.58] SAMPLE DISCOVERED SUBDOMAINS:',
-        '           -> fei.vsb.cz         [public faculty portal]',
-        '           -> lms.vsb.cz         [moodle course resources]',
-        '           -> homel.vsb.cz       [department research archive]',
-        '           -> liptel.vsb.cz      [telecommunications lab portal]',
-        '[00:00.76] METADATA CHECK: PDF Creator headers reveal internal software versions',
-        '[00:00.91] STATUS: Passive attack-surface mapping complete (benign public scope).'
+        '[00:00.04] OPERATORS: site=*.vsb.cz | exclude=www.vsb.cz | filetype=pdf',
+        '[00:00.18] MODE: Real passive Google Search query (0 packets to target)',
+        '[00:00.39] OBSERVED SUBDOMAINS & PUBLIC PDFs:',
+        '           -> books.fs.vsb.cz       [FaranaAcc97.pdf — 101 pages, R. Farana 1999]',
+        '           -> preshranice22.vsb.cz  [5_kabely_vodice...pdf — 20 pages]',
+        '           -> preshranice22.vsb.cz  [4_urovne_napeti...pdf — 30 pages]',
+        '           -> preshranice22.vsb.cz  [3_bezpecnost_prace...pdf — 53 pages]',
+        '           -> preshranice22.vsb.cz  [W6_Identyfikacja_zyl.pdf — 52 pages]',
+        '[00:00.62] METADATA EXPOSED: author names, publication dates, page counts',
+        '[00:00.78] STATUS: Live passive discovery verified (benign public scope).'
       ],
-      title: 'Case 01: Passive Subdomain & Document Discovery',
-      summary: 'Chaining wildcard site scoping with -site:www eliminates the main marketing portal and immediately reveals faculty subdomains, departmental servers, and indexed PDF documents without touching DNS brute-forcers or sending a single probe.',
+      title: 'Case 01: Passive Subdomain & PDF Discovery (VSB-TUO)',
+      summary: 'Running site:*.vsb.cz -site:www.vsb.cz filetype:pdf directly on Google excludes the main portal and immediately surfaces secondary faculty and project subdomains (books.fs.vsb.cz, preshranice22.vsb.cz) along with indexed PDF metadata.',
       items: [
-        { label: 'WHAT WAS LEARNED', text: 'Active academic subdomains, public PDF structure, and document producer metadata (e.g., LibreOffice/LaTeX/Word versions).' },
-        { label: 'NOISE LEVEL', text: 'Very Low (92% precision) — exact domain scoping avoids irrelevant third-party hits.' },
-        { label: 'DEFENSIVE ACTION', text: 'Strip internal author/software metadata before publishing PDFs and enforce X-Robots-Tag: noindex on internal-only course repositories.' }
+        { label: 'OBSERVED RESULT', text: 'Multiple non-www subdomains and full PDF documents indexed with page count, author, and creation year.' },
+        { label: 'NOISE LEVEL', text: 'Very low — strict domain scoping returns only matching VSB assets.' },
+        { label: 'DEFENSIVE ACTION', text: 'Scrub author/software metadata before publishing PDFs and set X-Robots-Tag: noindex on internal-only documents.' }
       ]
     },
     case2: {
-      query: 'site:lab-target.local intitle:"index of" ("backup" OR ".sql" OR ".env")',
+      query: 'site:archive.apache.org intitle:"index of"',
+      screenshot: 'assets/dork-02-apache-index-of.jpg',
+      screenshotAlt: 'Real Google Search capture for site:archive.apache.org intitle:"index of"',
       lines: [
-        '[00:00.05] PARSING OPERATORS: site=lab-target.local | intitle="index of" | group=(backup|.sql|.env)',
-        '[00:00.22] TARGET ENVIRONMENT: Isolated local Apache 2.4 lab container',
-        '[00:00.45] [!] EXPOSURE MATCH FOUND: http://lab-target.local/backups/',
-        '           Index of /backups',
-        '           ------------------------------------------------------',
-        '           [DIR]  Parent Directory                  -',
-        '           [TXT]  .env.production.bak     1.4 KB    2026-11-18',
-        '           [SQL]  app_dump_202611.sql    14.2 MB    2026-11-18',
-        '           [ZIP]  legacy_site_v1.zip     48.9 MB    2026-10-04',
-        '[00:00.82] [CRITICAL] Apache "Options +Indexes" exposes unlinked backups to crawlers.'
+        '[00:00.05] OPERATORS: site=archive.apache.org | intitle="index of"',
+        '[00:00.20] MODE: Real passive Google Search query (public Apache mirror)',
+        '[00:00.41] INDEXED OPEN DIRECTORIES RETURNED:',
+        '           -> /dist/beam/2.74.0',
+        '           -> /dist/tomcat/tomcat-8/v8.5.11/bin/embed',
+        '           -> /dist/tomcat/tomcat-4/archive/v4.0.4/src',
+        '           -> /dist/wicket/8.9.0/binaries',
+        '           -> /dist/groovy/3.0.0-beta-2/distribution',
+        '           -> /dist/grails/core/7.1.2',
+        '[00:00.69] NOTE: Intentional on public archives; critical if left on private apps.'
       ],
-      title: 'Case 02: Open Directory & Forgotten Backup Archive',
-      summary: 'One of the most destructive real-world Google Hacking vectors: a developer temporarily places a database export in a web-accessible directory and leaves Apache auto-indexing enabled. Googlebot traverses the listing and indexes sensitive filenames.',
+      title: 'Case 02: Indexed Open Directory Listings (Apache)',
+      summary: 'This live query against the public Apache distribution archive illustrates how Google indexes servers with auto-indexing enabled. On an intentional download mirror this is harmless, but the exact same footprint on a corporate server exposes backups, uploads, and config files.',
       items: [
-        { label: 'ROOT CAUSE', text: 'Apache directory listing enabled (Options +Indexes) combined with backups stored inside /var/www/html/.' },
-        { label: 'SEVERITY', text: 'CRITICAL — direct leakage of database schema, credentials, and environment secrets.' },
-        { label: 'REMEDIATION', text: 'Set Options -Indexes (Apache) or autoindex off (Nginx), move backups outside webroot, and immediately rotate all leaked credentials.' }
+        { label: 'ROOT CAUSE ON PRIVATE SERVERS', text: 'Apache Options +Indexes or Nginx autoindex on left active on non-public directories.' },
+        { label: 'RISK WHEN MISCONFIGURED', text: 'HIGH/CRITICAL — crawlers enumerate every unlinked file (.bak, .sql, .env) inside the folder.' },
+        { label: 'REMEDIATION', text: 'Set Options -Indexes (Apache) or autoindex off; (Nginx) globally and move backups outside the webroot.' }
       ]
     },
     case3: {
@@ -356,12 +360,21 @@
     demoQueryText.textContent = data.query;
     demoTerminalLog.textContent = '';
 
-    // Render analysis right panel
+    // Render analysis right panel (with real Google screenshot when available)
     const itemsHtml = data.items
       .map((item) => `<li><strong>${item.label}</strong>${item.text}</li>`)
       .join('');
+    const screenshotHtml = data.screenshot
+      ? `<figure class="demo-capture">
+          <a href="${data.screenshot}" target="_blank" rel="noopener noreferrer" title="Open full-size capture">
+            <img src="${data.screenshot}" alt="${data.screenshotAlt || data.title}" loading="lazy">
+          </a>
+          <figcaption>LIVE GOOGLE SEARCH CAPTURE &middot; CLICK IMAGE TO OPEN FULL SIZE</figcaption>
+        </figure>`
+      : '';
     demoAnalysis.innerHTML = `
       <h4>${data.title}</h4>
+      ${screenshotHtml}
       <p>${data.summary}</p>
       <ul class="demo-meta-list">${itemsHtml}</ul>
     `;
