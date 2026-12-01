@@ -670,9 +670,10 @@ body.hacker-mode .nav-toggle span {
 .meta-card {
   border: none;
   border-radius: 0;
-  padding: 1.2rem 1.45rem;
+  padding: 1.05rem 1.15rem;
   box-shadow: none;
   color: #ffffff;
+  min-width: 0;
 }
 
 .meta-card:nth-child(1) {
@@ -712,9 +713,12 @@ body.hacker-mode .nav-toggle span {
 
 .meta-sub {
   display: block;
-  font-size: 0.8rem;
-  color: rgba(255, 255, 255, 0.86);
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.88);
   margin-top: 0.2rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .meta-card:nth-child(3) .meta-label {
