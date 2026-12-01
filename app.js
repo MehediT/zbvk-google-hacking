@@ -70,32 +70,9 @@
     if (canvasRunning) resizeCanvas();
   });
 
-  /* Subtle live binary refresh in the 4-quadrant HUD top-left panel */
-  const hudStream = document.getElementById('hud-binary-stream');
   const hackedZone = document.getElementById('hacked-zone');
   const siteHeader = document.getElementById('site-header');
   let zoneVisible = false;
-
-  if (hudStream && !reducedMotion) {
-    window.setInterval(() => {
-      if (!zoneVisible) return;
-      const rows = [];
-      for (let r = 0; r < 5; r++) {
-        const blocks = [
-          Math.random() > 0.5 ? '1' : '0',
-          (Math.random() > 0.5 ? '01' : '10'),
-          Math.random() > 0.5 ? '0' : '1',
-          Math.floor(Math.random() * 8).toString(2).padStart(3, '0'),
-          Math.random() > 0.5 ? '1' : '0',
-          Math.floor(Math.random() * 16).toString(2).padStart(4, '0'),
-          Math.floor(Math.random() * 4).toString(2).padStart(2, '0'),
-          Math.floor(Math.random() * 8).toString(2).padStart(3, '0')
-        ];
-        rows.push(blocks.join(' '));
-      }
-      hudStream.innerHTML = rows.join('<br>');
-    }, 900);
-  }
 
   /* ------------------------------------------------------------------------
      2. HARD-CUT SCROLL ENGINE (NO FADE)
