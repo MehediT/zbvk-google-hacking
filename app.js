@@ -652,4 +652,18 @@ location ~* \\.(pdf|xlsx|csv)$ {
     robotsInput.value = robotsSamples.vulnerable;
     analyzeRobotsTxt();
   }
+
+  /* ------------------------------------------------------------------------
+     8. RESPONSIVE TABLE LABELS (CONVERT TABLES TO CLEAN TEXT ON TABLET/MOBILE)
+     ------------------------------------------------------------------------ */
+  document.querySelectorAll('.data-table').forEach((table) => {
+    const headers = Array.from(table.querySelectorAll('thead th')).map((th) => th.textContent.trim());
+    table.querySelectorAll('tbody tr').forEach((row) => {
+      Array.from(row.children).forEach((cell, idx) => {
+        if (headers[idx]) {
+          cell.setAttribute('data-label', headers[idx]);
+        }
+      });
+    });
+  });
 })();
