@@ -1872,22 +1872,34 @@ body.hacker-mode .nav-toggle span {
   margin: 0;
   display: flex;
   flex-direction: column;
-  gap: 0.55rem;
+  gap: 0.35rem;
 }
 
 .audit-list li {
   font-family: var(--font-mono);
   font-size: 0.8rem;
-  padding: 0.55rem 0.75rem;
-  border-radius: 4px;
-  background: #010502;
-  border-left: 3px solid var(--crt-green);
+  line-height: 1.5;
+  padding: 0.1rem 0 0.1rem 1rem;
+  background: transparent;
+  border: none;
   color: var(--crt-text);
+  position: relative;
+}
+
+.audit-list li::before {
+  content: "-";
+  position: absolute;
+  left: 0;
+  color: var(--crt-green);
+  font-weight: 700;
 }
 
 .audit-list li.finding-warn {
-  border-left-color: var(--crt-red);
-  color: #ffc5c2;
+  color: #ff6b63;
+}
+
+.audit-list li.finding-warn::before {
+  color: var(--crt-red);
 }
 
 .hardening-snippet pre {
