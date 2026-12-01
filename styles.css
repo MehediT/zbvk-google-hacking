@@ -794,43 +794,56 @@ body.hacker-mode .nav-toggle span {
 .pipeline {
   display: grid;
   grid-template-columns: 1fr auto 1fr auto 1fr auto 1fr;
-  align-items: center;
-  gap: 0.85rem;
+  align-items: stretch;
+  gap: 0.9rem;
 }
 
 .pipe-step {
   background: var(--bg-alt);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-sm);
-  padding: 1.1rem;
-  height: 100%;
+  padding: 1.25rem 1.35rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+.pipe-head {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-bottom: 0.55rem;
 }
 
 .pipe-num {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 26px;
-  height: 26px;
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
   border-radius: 50%;
   color: #ffffff;
   font-weight: 700;
-  font-size: 0.82rem;
-  margin-bottom: 0.6rem;
+  font-size: 0.84rem;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
 }
 
 .pipe-step h4 {
-  margin: 0 0 0.35rem;
-  font-size: 0.96rem;
+  margin: 0;
+  font-size: 0.98rem;
+  line-height: 1.25;
 }
 
 .pipe-step p {
   margin: 0;
-  font-size: 0.86rem;
+  font-size: 0.88rem;
   color: var(--text-muted);
 }
 
 .pipe-arrow {
+  align-self: center;
   font-size: 1.4rem;
   font-weight: 700;
   color: var(--text-muted);
