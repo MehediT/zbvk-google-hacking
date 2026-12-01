@@ -563,43 +563,94 @@
           <div class="sub-header-row">
             <div>
               <span class="sub-index">4.3</span>
-              <h3>Practical Examples &amp; Controlled Demonstration</h3>
+              <h3>Practical Examples (Live Passive Google Queries)</h3>
             </div>
-            <span class="scope-chip">ETHICAL PASSIVE LAB // ZERO UNAUTHORIZED ACCESS</span>
+            <span class="scope-chip">PASSIVE PUBLIC QUERIES // ZERO UNAUTHORIZED ACCESS</span>
           </div>
 
           <p class="section-subcopy">
-            Select a scenario below to inspect the exact dork construction, step-by-step passive query execution, sanitized index findings, and concrete remediation.
+            Two benign, passive Google Search queries executed directly in a standard browser to illustrate subdomain/document discovery and indexed open directory listings.
           </p>
 
-          <div class="demo-console terminal-panel">
-            <div class="term-window-bar" aria-hidden="true">
-              <span class="win-dots"><i class="dot-r"></i><i class="dot-y"></i><i class="dot-g"></i></span>
-              <span class="win-title">terminal.app &mdash; recon_demo.sh</span>
-            </div>
-            <div class="demo-tabs" role="tablist" aria-label="Practical dorking case studies">
-              <button class="demo-tab active" role="tab" aria-selected="true" data-demo="case1">01 // VSB Subdomains &amp; PDFs [LIVE]</button>
-              <button class="demo-tab" role="tab" aria-selected="false" data-demo="case2">02 // Apache Open Directory [LIVE]</button>
-              <button class="demo-tab" role="tab" aria-selected="false" data-demo="case3">03 // Cloud Bucket &amp; Stack Trace</button>
-              <button class="demo-tab" role="tab" aria-selected="false" data-demo="case4">04 // Chained Noise Elimination</button>
-            </div>
-
-            <div class="demo-viewport">
-              <div class="demo-pane demo-left">
-                <div class="pane-label">EXECUTED QUERY &amp; TERMINAL TRACE</div>
+          <div class="practical-grid">
+            <!-- CARD 1: VSB SUBDOMAINS & PDFs -->
+            <article class="terminal-panel practical-card">
+              <div class="term-window-bar" aria-hidden="true">
+                <span class="win-dots"><i class="dot-r"></i><i class="dot-y"></i><i class="dot-g"></i></span>
+                <span class="win-title">terminal.app &mdash; example_01_vsb.txt</span>
+              </div>
+              <div class="practical-body">
+                <div class="pane-label">EXECUTED QUERY</div>
                 <div class="demo-query-box">
                   <span class="prompt-prefix">dork&gt;</span>
-                  <code id="demo-query-text"></code>
+                  <code>site:*.vsb.cz -site:www.vsb.cz filetype:pdf</code>
                 </div>
-                <pre class="terminal-output" id="demo-terminal-log"></pre>
-                <button class="term-btn" id="replay-demo-btn">RE-RUN TRACE</button>
-              </div>
 
-              <div class="demo-pane demo-right">
-                <div class="pane-label">OBSERVED RESULT &amp; SECURITY DIAGNOSIS</div>
-                <div id="demo-analysis-content" class="demo-analysis"></div>
+                <pre class="terminal-output practical-summary">OPERATORS : site=*.vsb.cz | exclude=www.vsb.cz | filetype=pdf
+SUBDOMAINS: books.fs.vsb.cz, preshranice22.vsb.cz
+FILES     : FaranaAcc97.pdf (101p), 5_kabely_vodice...pdf (20p),
+            4_urovne_napeti...pdf (30p), 3_bezpecnost_prace...pdf (53p)
+METADATA  : author names (R. Farana, 1999), page counts</pre>
+
+                <div class="pane-label">OBSERVED RESULT &amp; DIAGNOSIS</div>
+                <div class="demo-analysis">
+                  <h4>01 // Passive Subdomain &amp; PDF Discovery (VSB-TUO)</h4>
+                  <figure class="demo-capture">
+                    <a href="assets/dork-01-vsb-subdomains-pdf.jpg" target="_blank" rel="noopener noreferrer" title="Open full-size capture">
+                      <img src="assets/dork-01-vsb-subdomains-pdf.jpg" alt="Google Search results for site:*.vsb.cz -site:www.vsb.cz filetype:pdf" loading="lazy">
+                    </a>
+                    <figcaption>LIVE GOOGLE CAPTURE &middot; CLICK TO OPEN FULL SIZE</figcaption>
+                  </figure>
+                  <p>
+                    Excluding <code>www.vsb.cz</code> removes the main portal and surfaces secondary faculty and project subdomains along with public PDF metadata, without sending any direct traffic to VSB servers.
+                  </p>
+                  <ul class="demo-meta-list">
+                    <li><strong>WHAT IS EXPOSED</strong>Secondary subdomains, indexed PDF paths, author names, publication dates, and page counts.</li>
+                    <li><strong>DEFENSIVE ACTION</strong>Strip internal metadata before publishing PDFs and set <code>X-Robots-Tag: noindex</code> on non-public documents.</li>
+                  </ul>
+                </div>
               </div>
-            </div>
+            </article>
+
+            <!-- CARD 2: APACHE OPEN DIRECTORY -->
+            <article class="terminal-panel practical-card">
+              <div class="term-window-bar" aria-hidden="true">
+                <span class="win-dots"><i class="dot-r"></i><i class="dot-y"></i><i class="dot-g"></i></span>
+                <span class="win-title">terminal.app &mdash; example_02_apache.txt</span>
+              </div>
+              <div class="practical-body">
+                <div class="pane-label">EXECUTED QUERY</div>
+                <div class="demo-query-box">
+                  <span class="prompt-prefix">dork&gt;</span>
+                  <code>site:archive.apache.org intitle:"index of"</code>
+                </div>
+
+                <pre class="terminal-output practical-summary">OPERATORS : site=archive.apache.org | intitle="index of"
+INDEXED   : /dist/beam/2.74.0
+            /dist/tomcat/tomcat-8/v8.5.11/bin/embed
+            /dist/tomcat/tomcat-4/archive/v4.0.4/src
+            /dist/wicket/8.9.0/binaries, /dist/groovy/3.0.0-beta-2/
+NOTE      : Public mirror (safe) vs. critical risk on private servers</pre>
+
+                <div class="pane-label">OBSERVED RESULT &amp; DIAGNOSIS</div>
+                <div class="demo-analysis">
+                  <h4>02 // Indexed Open Directory Listings (Apache)</h4>
+                  <figure class="demo-capture">
+                    <a href="assets/dork-02-apache-index-of.jpg" target="_blank" rel="noopener noreferrer" title="Open full-size capture">
+                      <img src="assets/dork-02-apache-index-of.jpg" alt="Google Search results for site:archive.apache.org intitle:&quot;index of&quot;" loading="lazy">
+                    </a>
+                    <figcaption>LIVE GOOGLE CAPTURE &middot; CLICK TO OPEN FULL SIZE</figcaption>
+                  </figure>
+                  <p>
+                    Shows how Google indexes directory trees when auto-indexing is enabled. On Apache's public archive this is intentional, but on a private web server the exact same configuration exposes backups, uploads, and config files.
+                  </p>
+                  <ul class="demo-meta-list">
+                    <li><strong>ROOT CAUSE ON PRIVATE SERVERS</strong>Apache <code>Options +Indexes</code> or Nginx <code>autoindex on</code> left active on internal folders.</li>
+                    <li><strong>REMEDIATION</strong>Set <code>Options -Indexes</code> (Apache) or <code>autoindex off;</code> (Nginx) and keep backups outside the webroot.</li>
+                  </ul>
+                </div>
+              </div>
+            </article>
           </div>
         </div>
 

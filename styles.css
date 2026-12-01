@@ -1363,17 +1363,35 @@ body.hacker-mode .nav-toggle span {
   font-weight: 700;
 }
 
-.demo-viewport {
+/* Practical Examples 2-Column Side-by-Side Cards (4.3) */
+.practical-grid {
   display: grid;
-  grid-template-columns: 1.1fr 0.9fr;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+  align-items: stretch;
 }
 
-.demo-pane {
-  padding: 1.65rem 1.85rem;
+.practical-card {
+  display: flex;
+  flex-direction: column;
 }
 
-.demo-left {
-  border-right: 1px solid var(--crt-border);
+.practical-body {
+  padding: 1.5rem 1.75rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.practical-summary {
+  min-height: auto;
+  max-height: none;
+  margin-bottom: 1.25rem;
+  padding: 0.85rem 1rem;
+  font-size: 0.78rem;
+  line-height: 1.55;
+  overflow-x: auto;
+  white-space: pre;
 }
 
 .pane-label {
@@ -1990,7 +2008,7 @@ body.hacker-mode .nav-toggle span {
   .opinion-grid,
   .conclusion-grid,
   .eval-grid,
-  .demo-viewport,
+  .practical-grid,
   .builder-grid,
   .auditor-grid {
     grid-template-columns: 1fr;
