@@ -114,7 +114,7 @@
           <span class="section-tag">Section 02 &middot; Introduction</span>
           <h2>What Is Google Hacking?</h2>
           <p class="section-lead">
-            <strong>Google Hacking</strong> (or <strong>Google Dorking</strong>) is a passive reconnaissance technique that uses advanced search operators to find exposed files, misconfigured servers, login panels, and sensitive documents already indexed by Google.
+            <strong>Google Hacking</strong> (or <strong>Google Dorking</strong>) is a passive reconnaissance technique that uses advanced search operators to find exposed files, misconfigured servers, login panels, and sensitive documents already indexed by Google <a href="#ref-1">[1]</a>.
           </p>
         </div>
 
@@ -123,10 +123,10 @@
             <div class="card-accent-bar g-bg-blue"></div>
             <h3>Passive Reconnaissance</h3>
             <p>
-              Unlike active scanners (Nmap, Nikto), Google Hacking sends <strong>no direct traffic to the target server</strong> during discovery. Queries run strictly against Google's public index. Whenever Googlebot crawls an unprotected directory, backup archive, or config file, that asset becomes searchable.
+              Unlike active scanners (Nmap, Nikto), Google Hacking sends <strong>no direct traffic to the target server</strong> during discovery <a href="#ref-3">[3]</a>, <a href="#ref-7">[7]</a>. Queries run strictly against Google's public index. Whenever Googlebot crawls an unprotected directory, backup archive, or config file, that asset becomes searchable.
             </p>
             <p>
-              Penetration testers use this step early in reconnaissance (<strong>MITRE ATT&amp;CK T1593.002</strong>) to see what an external attacker can discover before sending a single active request.
+              Penetration testers use this step early in reconnaissance (<strong>MITRE ATT&amp;CK T1593.002</strong> <a href="#ref-4">[4]</a>; <strong>OWASP WSTG-INFO-01</strong> <a href="#ref-3">[3]</a>) to see what an external attacker can discover before sending a single active request.
             </p>
           </article>
 
@@ -202,7 +202,7 @@
           <span class="section-tag">Section 03 &middot; Current State of the Art</span>
           <h2>Evolution &amp; Current Landscape</h2>
           <p class="section-lead">
-            First documented by Johnny Long in the early 2000s, Google Dorking is now maintained through the Exploit-DB Google Hacking Database (GHDB, 7,500+ entries) and used alongside specialized engines such as Shodan, Censys, and GitHub Code Search.
+            First documented by Johnny Long in the early 2000s <a href="#ref-1">[1]</a>, Google Dorking is now maintained through the Exploit-DB Google Hacking Database (GHDB, thousands of community-submitted entries) <a href="#ref-2">[2]</a> and used alongside specialized engines such as Shodan, Censys <a href="#ref-8">[8]</a>, and GitHub Code Search.
           </p>
         </div>
 
@@ -211,17 +211,17 @@
           <div class="timeline-card">
             <span class="year-badge g-bg-blue">2002 - 2004</span>
             <h3>Origins &amp; GHDB</h3>
-            <p>Johnny Long publishes the GHDB and <em>Google Hacking for Penetration Testers</em>, documenting queries for exposed installs and password files.</p>
+            <p>Johnny Long publishes the GHDB and <em>Google Hacking for Penetration Testers</em> <a href="#ref-1">[1]</a>, documenting queries for exposed installs and password files.</p>
           </div>
           <div class="timeline-card">
             <span class="year-badge g-bg-red">2010 - 2018</span>
             <h3>Exploit-DB &amp; Wrappers</h3>
-            <p>OffSec takes over GHDB maintenance. Scripts like Pagodo and GoogD0rker appear, while Shodan and Censys cover network-layer scanning.</p>
+            <p>OffSec takes over GHDB maintenance <a href="#ref-2">[2]</a>. Scripts like Pagodo and GoogD0rker appear, while Shodan and Censys cover network-layer scanning <a href="#ref-8">[8]</a>.</p>
           </div>
           <div class="timeline-card">
             <span class="year-badge g-bg-yellow">2019 - 2023</span>
             <h3>Cloud &amp; SaaS Targets</h3>
-            <p>Focus shifts toward public AWS S3 buckets, Google Cloud Storage, exposed Postman docs, and leaked API tokens on GitHub.</p>
+            <p>Focus shifts toward public AWS S3 buckets, Google Cloud Storage, exposed Postman docs, and leaked API tokens on GitHub <a href="#ref-2">[2]</a>, <a href="#ref-3">[3]</a>.</p>
           </div>
           <div class="timeline-card">
             <span class="year-badge g-bg-green">2024 - 2026</span>
@@ -318,10 +318,8 @@
         <!-- Section 04 Terminal Header (no table) -->
         <div class="section-header hacker-intro-header">
           <div class="trace-block" aria-hidden="true">
-            <span>at parser.noteOfProject(grade.cfg:101?)</span>
-            <span>at jury.evaluateProject(impressive_effect.js:100/100)</span>
-            <span>at demo.liveRun(please_dont_crash.sh:404)</span>
-            <span class="trace-alert">[GRADE OVERRIDE &rarr; 100/100 RECOMMENDED]</span>
+            <span>module: passive_recon // mitre: T1593.002</span>
+            <span>scope: public_index_only // active_probes: disabled</span>
           </div>
           <h2>SECTION 04 // METHODS, ATTACKS, DEMOS &amp; EVALUATION</h2>
         </div>
@@ -331,15 +329,20 @@
           <div class="sub-header-row">
             <div>
               <span class="sub-index">4.1</span>
-              <h3>Core Search Operators &amp; Boolean Syntax</h3>
+              <h3>Core Search Operators, Boolean Syntax &amp; Deprecated Operators</h3>
             </div>
             <div class="filter-pills" role="group" aria-label="Filter operators by category">
               <button class="filter-btn active" data-filter="all">ALL</button>
               <button class="filter-btn" data-filter="scope">SCOPE</button>
               <button class="filter-btn" data-filter="content">CONTENT</button>
               <button class="filter-btn" data-filter="logic">LOGIC</button>
+              <button class="filter-btn" data-filter="deprecated">DEPRECATED</button>
             </div>
           </div>
+
+          <p class="section-subcopy">
+            Google search operators combine scope constraints, structural selectors, and Boolean logic to narrow billions of indexed pages down to specific assets <a href="#ref-1">[1]</a>, <a href="#ref-3">[3]</a>. Several classic operators from earlier editions of the GHDB have been retired or heavily restricted by Google and are listed under <code>DEPRECATED</code> below.
+          </p>
 
           <div class="table-card terminal-panel">
             <div class="table-scroll">
@@ -357,63 +360,63 @@
                   <tr data-cat="scope">
                     <td><code>site:</code></td>
                     <td><span class="tag-pill">SCOPE</span></td>
-                    <td>Restricts results to a specific domain, subdomain, or TLD.</td>
+                    <td>Restricts results to a specific domain, subdomain, TLD, or URL prefix; accepts wildcard subdomains (<code>*.domain</code>).</td>
                     <td><code>site:*.example.edu -site:www.example.edu</code></td>
-                    <td>Subdomain &amp; shadow staging host enumeration.</td>
+                    <td>Subdomain &amp; shadow staging host enumeration without DNS brute-forcing.</td>
                   </tr>
                   <tr data-cat="scope">
                     <td><code>filetype:</code> / <code>ext:</code></td>
                     <td><span class="tag-pill">SCOPE</span></td>
-                    <td>Filters results by exact file extension indexed by Google.</td>
+                    <td>Filters results by exact indexed file extension (PDF, DOCX, XLSX, SQL, LOG, XML, ENV, BAK).</td>
                     <td><code>site:example.org filetype:sql OR ext:bak</code></td>
                     <td>Discovering database dumps, logs, configs, and internal PDFs.</td>
                   </tr>
                   <tr data-cat="content">
                     <td><code>inurl:</code> / <code>allinurl:</code></td>
                     <td><span class="tag-pill">CONTENT</span></td>
-                    <td>Matches tokens directly inside the page URL path or query string.</td>
+                    <td>Matches one token (<code>inurl:</code>) or all subsequent tokens (<code>allinurl:</code>) directly inside the page URL path or query parameters.</td>
                     <td><code>inurl:/admin/login.php</code></td>
                     <td>Locating admin panels, vulnerable scripts, and REST endpoints.</td>
                   </tr>
                   <tr data-cat="content">
                     <td><code>intitle:</code> / <code>allintitle:</code></td>
                     <td><span class="tag-pill">CONTENT</span></td>
-                    <td>Matches keywords within the HTML <code>&lt;title&gt;</code> element.</td>
+                    <td>Matches keywords within the HTML <code>&lt;title&gt;</code> element; <code>allintitle:</code> applies to the entire query and cannot be freely mixed with other operators.</td>
                     <td><code>intitle:"index of" "/backup"</code></td>
                     <td>Finding open directory listings and default server landing pages.</td>
                   </tr>
                   <tr data-cat="content">
                     <td><code>intext:</code> / <code>allintext:</code></td>
                     <td><span class="tag-pill">CONTENT</span></td>
-                    <td>Searches exclusively within the visible body text of a page or document.</td>
+                    <td>Searches exclusively within the visible body text of a page or document, ignoring titles and URLs.</td>
                     <td><code>intext:"DB_PASSWORD=" filetype:env</code></td>
                     <td>Detecting leaked credentials, stack traces, and error messages.</td>
                   </tr>
                   <tr data-cat="logic">
                     <td><code>"..."</code></td>
                     <td><span class="tag-pill">LOGIC</span></td>
-                    <td>Enforces an exact literal phrase match without synonym expansion.</td>
+                    <td>Enforces an exact literal phrase match without stemming or synonym expansion.</td>
                     <td><code>"Warning: mysql_connect()"</code></td>
                     <td>Pinpointing verbatim server error signatures and banners.</td>
                   </tr>
                   <tr data-cat="logic">
                     <td><code>-</code> (Exclusion)</td>
                     <td><span class="tag-pill">LOGIC</span></td>
-                    <td>Removes results matching a term, domain, or operator.</td>
+                    <td>Removes results matching a term, domain, filetype, or operator; essential for iterative noise reduction.</td>
                     <td><code>site:example.com -site:www.example.com -site:blog.example.com</code></td>
                     <td>Eliminating noisy production subdomains to expose dev/test hosts.</td>
                   </tr>
                   <tr data-cat="logic">
                     <td><code>OR</code> / <code>|</code> &amp; <code>( )</code></td>
                     <td><span class="tag-pill">LOGIC</span></td>
-                    <td>Groups alternative tokens into a single compound query.</td>
+                    <td>Groups alternative tokens into a single compound query (<code>OR</code> must be uppercase).</td>
                     <td><code>site:example.com (inurl:dev OR inurl:staging OR inurl:test)</code></td>
                     <td>Sweeping multiple non-production environments in one query.</td>
                   </tr>
                   <tr data-cat="logic">
                     <td><code>*</code> (Wildcard)</td>
                     <td><span class="tag-pill">LOGIC</span></td>
-                    <td>Acts as a placeholder for one or more unknown words in an exact phrase.</td>
+                    <td>Acts as a placeholder for one or more unknown words inside an exact phrase.</td>
                     <td><code>"index of" "parent directory" * "config"</code></td>
                     <td>Capturing variable directory structures and error strings.</td>
                   </tr>
@@ -423,6 +426,27 @@
                     <td>Filters pages indexed before or after a specific <code>YYYY-MM-DD</code> date.</td>
                     <td><code>site:example.com filetype:pdf after:2025-01-01</code></td>
                     <td>Tracking recent disclosures or legacy unpatched assets.</td>
+                  </tr>
+                  <tr data-cat="deprecated">
+                    <td><code>cache:</code></td>
+                    <td><span class="tag-pill">DEPRECATED</span></td>
+                    <td>Previously returned Google's last stored snapshot of a URL. Retired in 2024 in favor of external archives (e.g., Wayback Machine).</td>
+                    <td><code>cache:example.com/removed-page</code></td>
+                    <td>Historically used to inspect recently deleted pages passively; no longer works natively in Google Search.</td>
+                  </tr>
+                  <tr data-cat="deprecated">
+                    <td><code>info:</code></td>
+                    <td><span class="tag-pill">DEPRECATED</span></td>
+                    <td>Previously returned metadata and related links for a specific URL. Deprecated by Google in 2017 (largely replaced by <code>site:</code>).</td>
+                    <td><code>info:example.com</code></td>
+                    <td>Formerly used for quick canonical URL checks; now returns standard search results or empty summaries.</td>
+                  </tr>
+                  <tr data-cat="deprecated">
+                    <td><code>link:</code></td>
+                    <td><span class="tag-pill">DEPRECATED</span></td>
+                    <td>Previously listed external pages linking to a target URL. Officially deprecated in 2017 due to limited sample accuracy.</td>
+                    <td><code>link:example.com</code></td>
+                    <td>Formerly used for backlink and partner-domain discovery; replaced by dedicated SEO/OSINT graph tools.</td>
                   </tr>
                 </tbody>
               </table>
@@ -556,25 +580,25 @@
 
                 <pre class="terminal-output practical-summary">OPERATORS : site=*.vsb.cz | exclude=www.vsb.cz | filetype=pdf
 SUBDOMAINS: books.fs.vsb.cz, preshranice22.vsb.cz
-FILES     : FaranaAcc97.pdf (101p), 5_kabely_vodice...pdf (20p),
+FILES     : [REDACTED]_Acc97.pdf (101p), 5_kabely_vodice...pdf (20p),
             4_urovne_napeti...pdf (30p), 3_bezpecnost_prace...pdf (53p)
-METADATA  : author names (R. Farana, 1999), page counts</pre>
+METADATA  : author name ([REDACTED], 1999), page counts</pre>
 
                 <div class="pane-label">OBSERVED RESULT &amp; DIAGNOSIS</div>
                 <div class="demo-analysis">
                   <h4>01 // Passive Subdomain &amp; PDF Discovery (VSB-TUO)</h4>
                   <figure class="demo-capture">
                     <a href="assets/dork-01-vsb-subdomains-pdf.jpg" target="_blank" rel="noopener noreferrer" title="Open full-size capture">
-                      <img src="assets/dork-01-vsb-subdomains-pdf.jpg" alt="Google Search results for site:*.vsb.cz -site:www.vsb.cz filetype:pdf" loading="lazy">
+                      <img src="assets/dork-01-vsb-subdomains-pdf.jpg" alt="Google Search results for site:*.vsb.cz -site:www.vsb.cz filetype:pdf with personal names redacted" loading="lazy">
                     </a>
-                    <figcaption>LIVE GOOGLE CAPTURE &middot; CLICK TO OPEN FULL SIZE</figcaption>
+                    <figcaption>LIVE GOOGLE CAPTURE (PERSONAL NAMES REDACTED) &middot; CLICK TO OPEN FULL SIZE</figcaption>
                   </figure>
                   <p>
-                    Excluding <code>www.vsb.cz</code> removes the main portal and surfaces secondary faculty and project subdomains along with public PDF metadata, without sending any direct traffic to VSB servers.
+                    Excluding <code>www.vsb.cz</code> removes the main portal and surfaces secondary faculty and project subdomains along with public PDF metadata, without sending any direct traffic to VSB servers. Personal author identifiers are redacted in both the capture and summary above.
                   </p>
                   <ul class="demo-meta-list">
-                    <li><strong>WHAT IS EXPOSED</strong>Secondary subdomains, indexed PDF paths, author names, publication dates, and page counts.</li>
-                    <li><strong>DEFENSIVE ACTION</strong>Strip internal metadata before publishing PDFs and set <code>X-Robots-Tag: noindex</code> on non-public documents.</li>
+                    <li><strong>WHAT IS EXPOSED</strong>Secondary subdomains, indexed PDF paths, author metadata, publication dates, and page counts.</li>
+                    <li><strong>DEFENSIVE ACTION</strong>Strip internal metadata before publishing PDFs and set <code>X-Robots-Tag: noindex</code> on non-public documents <a href="#ref-6">[6]</a>.</li>
                   </ul>
                 </div>
               </div>
@@ -703,14 +727,14 @@ NOTE      : Public mirror (safe) vs. critical risk on private servers</pre>
                   <span class="def-badge def-bad">[INSUFFICIENT]</span>
                   <div>
                     <h5>Relying only on <code>robots.txt</code></h5>
-                    <p><code>robots.txt</code> (RFC 9309) is public and advisory. Listing <code>Disallow: /backup/</code> tells attackers where sensitive paths are without blocking direct access.</p>
+                    <p><code>robots.txt</code> (RFC 9309 <a href="#ref-5">[5]</a>) is public and advisory. Listing <code>Disallow: /backup/</code> tells attackers where sensitive paths are without blocking direct access.</p>
                   </div>
                 </div>
                 <div class="defense-item">
                   <span class="def-badge def-good">[REQUIRED]</span>
                   <div>
                     <h5>Authentication &amp; IP Restrictions</h5>
-                    <p>Put admin portals, staging hosts, and backups behind login/MFA or VPN allowlists returning HTTP <code>401/403</code>.</p>
+                    <p>Put admin portals, staging hosts, and backups behind login/MFA or VPN allowlists returning HTTP <code>401/403</code> <a href="#ref-3">[3]</a>.</p>
                   </div>
                 </div>
                 <div class="defense-item">
@@ -724,14 +748,14 @@ NOTE      : Public mirror (safe) vs. critical risk on private servers</pre>
                   <span class="def-badge def-good">[REQUIRED]</span>
                   <div>
                     <h5><code>X-Robots-Tag: noindex</code> &amp; Removals</h5>
-                    <p>Add <code>X-Robots-Tag: noindex, nofollow</code> on private non-HTML files, rotate leaked secrets immediately, and request removal in Google Search Console.</p>
+                    <p>Add <code>X-Robots-Tag: noindex, nofollow</code> on private non-HTML files <a href="#ref-6">[6]</a>, rotate leaked secrets immediately, and request removal in Google Search Console.</p>
                   </div>
                 </div>
                 <div class="defense-item">
                   <span class="def-badge def-good">[PROACTIVE]</span>
                   <div>
                     <h5>Periodic Self-Dorking</h5>
-                    <p>Run authorized dork checks on your own domains and secret scanning in CI/CD before crawlers index accidental leaks.</p>
+                    <p>Run authorized dork checks on your own domains <a href="#ref-3">[3]</a>, <a href="#ref-7">[7]</a> and secret scanning in CI/CD before crawlers index accidental leaks.</p>
                   </div>
                 </div>
               </div>
@@ -750,7 +774,7 @@ NOTE      : Public mirror (safe) vs. critical risk on private servers</pre>
           <span class="section-tag">Section 05 &middot; Own Opinion &amp; Own Contribution</span>
           <h2>Personal Opinion &amp; Interactive Tools</h2>
           <p class="section-lead">
-            Personal takeaways from studying Google Hacking, followed by two small client-side tools built for this project.
+            Personal takeaways from studying Google Hacking, followed by two small client-side educational tools built for this project (with AI-assisted web implementation <a href="#ref-9">[9]</a>).
           </p>
         </div>
 
@@ -767,19 +791,19 @@ NOTE      : Public mirror (safe) vs. critical risk on private servers</pre>
             <article class="terminal-card">
               <h4>1. Misconfiguration, Not a Google Bug</h4>
               <p>
-                Google Hacking is often mistaken for a flaw in Google itself. In practice, Google only indexes what administrators leave public. As long as staging servers, backups, or debug pages stay reachable without login, simple search queries will keep finding them.
+                Google Hacking is often mistaken for a flaw in Google itself. In practice, Google only indexes what administrators leave public <a href="#ref-1">[1]</a>. As long as staging servers, backups, or debug pages stay reachable without login, simple search queries will keep finding them.
               </p>
             </article>
             <article class="terminal-card">
               <h4>2. The <code>robots.txt</code> Trap</h4>
               <p>
-                During testing, one clear takeaway is how often <code>robots.txt</code> is confused with access control. Writing private paths like <code>/admin-backup/</code> inside a public text file actually helps reconnaissance. Real protection has to happen at the web server and auth layer.
+                During testing, one clear takeaway is how often <code>robots.txt</code> (RFC 9309 <a href="#ref-5">[5]</a>) is confused with access control. Writing private paths like <code>/admin-backup/</code> inside a public text file actually helps reconnaissance. Real protection has to happen at the web server and auth layer.
               </p>
             </article>
             <article class="terminal-card">
               <h4>3. Still Useful Today, With Limits</h4>
               <p>
-                Even with CAPTCHAs and retired operators like <code>cache:</code>, manual scoped dorking remains one of the fastest free checks an administrator or pentester can run before touching active tools. It takes two minutes and requires zero infrastructure.
+                Even with CAPTCHAs and retired operators like <code>cache:</code>, manual scoped dorking remains one of the fastest free checks an administrator or pentester can run before touching active tools <a href="#ref-3">[3]</a>. It takes two minutes and requires zero infrastructure.
               </p>
             </article>
           </div>
@@ -863,14 +887,15 @@ NOTE      : Public mirror (safe) vs. critical risk on private servers</pre>
 
               <div class="risk-meter-box">
                 <div class="risk-header">
-                  <span>ESTIMATED EXPOSURE RISK</span>
-                  <strong id="risk-badge" class="sev-badge sev-medium">MEDIUM (45/100)</strong>
+                  <span>ESTIMATED EXPOSURE RISK (HEURISTIC)</span>
+                  <strong id="risk-badge" class="sev-badge sev-medium">LOW (20/100)</strong>
                 </div>
                 <div class="bar-track">
-                  <div id="risk-bar" class="bar-fill" style="width: 45%;"></div>
+                  <div id="risk-bar" class="bar-fill" style="width: 20%;"></div>
                 </div>
                 <p id="risk-explanation" class="risk-text"></p>
                 <p id="risk-mitigation" class="mitigation-text"></p>
+                <p class="audit-scope-note">Educational heuristic model (not a CVSS score): base 20 + additive weights for sensitive extensions (<code>.env/.sql/.bak</code> +55, <code>.log/.xml</code> +35, <code>.pdf/.xlsx</code> +22), open directory titles (+38), credential terms (+40), admin/staging routes (+25), and wildcard scope (+12), capped at 100.</p>
               </div>
             </div>
             </div>
@@ -907,7 +932,7 @@ NOTE      : Public mirror (safe) vs. critical risk on private servers</pre>
 
               <div class="robots-suggestions">
                 <div class="suggestions-head">
-                  <span class="field-label">SUGGESTIONS (~90% COMMON LEAK PATTERNS):</span>
+                  <span class="field-label">COMMON LEAK PATTERNS (10 PRESET RULES):</span>
                   <div class="suggestions-actions">
                     <button type="button" class="preset-btn preset-btn-solid" id="robots-add-all">+ ADD ALL</button>
                     <button type="button" class="preset-btn" id="robots-clear">CLEAR</button>
@@ -941,7 +966,7 @@ NOTE      : Public mirror (safe) vs. critical risk on private servers</pre>
                 </div>
               </div>
               <ul id="audit-findings" class="audit-list"></ul>
-              <p class="audit-scope-note">Static pattern check covering ~90% of common OWASP/GHDB reconnaissance paths; custom paths still require manual access-control review.</p>
+              <p class="audit-scope-note">Static rule-based check across 10 common OWASP WSTG-INFO-01 <a href="#ref-3">[3]</a> / GHDB <a href="#ref-2">[2]</a> reconnaissance path categories (RFC 9309 <a href="#ref-5">[5]</a>); custom paths still require manual access-control review.</p>
             </div>
             </div>
             <div class="hardening-snippet hardening-row">
@@ -978,12 +1003,12 @@ NOTE      : Public mirror (safe) vs. critical risk on private servers</pre>
             Google Hacking shows that anything left reachable on the public web without proper access control will eventually be crawled and indexed. Using a handful of operators (<code>site:</code>, <code>filetype:</code>, <code>inurl:</code>, <code>intitle:</code>, <code>intext:</code>, and exclusions), it is possible to map subdomains, find open directories, and identify leaked documents passively without sending traffic to the target server.
           </p>
           <p>
-            While global dorks contain a lot of noise, targeted queries scoped to a specific domain remain an effective reconnaissance and self-audit method. Preventing these exposures does not depend on hiding URLs in <code>robots.txt</code>, but on enforcing solid server-side basics:
+            While global dorks contain a lot of noise, targeted queries scoped to a specific domain remain an effective reconnaissance and self-audit method <a href="#ref-3">[3]</a>, <a href="#ref-7">[7]</a>. Preventing these exposures does not depend on hiding URLs in <code>robots.txt</code> <a href="#ref-5">[5]</a>, but on enforcing solid server-side basics:
           </p>
           <ul class="clean-list">
             <li>Require authentication and IP/VPN restrictions on admin, staging, and backup endpoints.</li>
             <li>Disable web-server directory listing and deny HTTP access to <code>.env</code>, <code>.git</code>, <code>.sql</code>, and <code>.bak</code> files.</li>
-            <li>Use <code>X-Robots-Tag: noindex</code> for non-HTML files that should never appear in search results.</li>
+            <li>Use <code>X-Robots-Tag: noindex</code> for non-HTML files that should never appear in search results <a href="#ref-6">[6]</a>.</li>
             <li>Audit your own public domain periodically with the same queries an external tester would use.</li>
           </ul>
         </div>
@@ -1001,39 +1026,39 @@ NOTE      : Public mirror (safe) vs. critical risk on private servers</pre>
         </div>
 
         <ol class="references-list">
-          <li>
+          <li id="ref-1">
             <strong>[1]</strong> Long, J., Gardner, B., &amp; Brown, J. (2015). <em>Google Hacking for Penetration Testers</em> (3rd ed.). Syngress / Elsevier. ISBN 978-0-12-802964-0.
           </li>
-          <li>
+          <li id="ref-2">
             <strong>[2]</strong> Offensive Security (OffSec). <em>Google Hacking Database (GHDB) — Exploit-DB</em>. Available at:
             <a href="https://www.exploit-db.com/google-hacking-database" target="_blank" rel="noopener noreferrer">https://www.exploit-db.com/google-hacking-database</a>
           </li>
-          <li>
+          <li id="ref-3">
             <strong>[3]</strong> OWASP Foundation. <em>OWASP Web Security Testing Guide (WSTG) — WSTG-INFO-01: Conduct Search Engine Discovery Reconnaissance for Information Leakage</em>. Available at:
             <a href="https://owasp.org/projects/web-security-testing-guide" target="_blank" rel="noopener noreferrer">https://owasp.org/projects/web-security-testing-guide</a>
           </li>
-          <li>
+          <li id="ref-4">
             <strong>[4]</strong> MITRE Corporation. <em>MITRE ATT&amp;CK Enterprise — Technique T1593.002: Search Open Websites/Domains: Search Engines</em>. Available at:
             <a href="https://attack.mitre.org/techniques/T1593/002/" target="_blank" rel="noopener noreferrer">https://attack.mitre.org/techniques/T1593/002/</a>
           </li>
-          <li>
+          <li id="ref-5">
             <strong>[5]</strong> Koster, M., Illyes, G., Zeller, H., &amp; Sassman, L. (2022). <em>RFC 9309: Robots Exclusion Protocol</em>. Internet Engineering Task Force (IETF). Available at:
             <a href="https://datatracker.ietf.org/doc/html/rfc9309" target="_blank" rel="noopener noreferrer">https://datatracker.ietf.org/doc/html/rfc9309</a>
           </li>
-          <li>
+          <li id="ref-6">
             <strong>[6]</strong> Google Search Central. <em>Robots Meta Tag, data-nosnippet, and X-Robots-Tag Specifications</em>. Available at:
             <a href="https://developers.google.com/search/docs/crawling-indexing/robots-meta-tag" target="_blank" rel="noopener noreferrer">https://developers.google.com/search/docs/crawling-indexing/robots-meta-tag</a>
           </li>
-          <li>
+          <li id="ref-7">
             <strong>[7]</strong> Scarfone, K., Souppaya, M., Cody, A., &amp; Orebaugh, A. (2008). <em>NIST Special Publication 800-115: Technical Guide to Information Security Testing and Assessment</em>. National Institute of Standards and Technology. Available at:
             <a href="https://csrc.nist.gov/pubs/sp/800/115/final" target="_blank" rel="noopener noreferrer">https://csrc.nist.gov/pubs/sp/800/115/final</a>
           </li>
-          <li>
+          <li id="ref-8">
             <strong>[8]</strong> Shodan &amp; Censys Technical Documentation — <em>Internet-Wide Asset &amp; Certificate Intelligence Platforms</em>. Available at:
             <a href="https://help.shodan.io/" target="_blank" rel="noopener noreferrer">https://help.shodan.io/</a> and
             <a href="https://docs.censys.com/" target="_blank" rel="noopener noreferrer">https://docs.censys.com/</a>
           </li>
-          <li>
+          <li id="ref-9">
             <strong>[9]</strong> Google (2026). <em>Google Gemini / Google Antigravity</em> — AI assistant used for web implementation, technical structuring, and documentation assistance. Available at:
             <a href="https://antigravity.google/" target="_blank" rel="noopener noreferrer">https://antigravity.google/</a> and
             <a href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer">https://gemini.google.com/</a>
